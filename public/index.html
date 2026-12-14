@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141517">
+<title>How Many Drinks – snap a fridge, get the stock count</title>
+<meta name="description" content="Stocktake drinks fridges in seconds. Point your phone at a fridge and How Many Drinks counts and sorts every can, bottle and carton, then shows what changed since the last count.">
+<link rel="canonical" href="https://howmanydrinks.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="How Many Drinks">
+<meta property="og:title" content="How Many Drinks – snap a fridge, get the stock count">
+<meta property="og:description" content="Point your phone at a drinks fridge. Every can, bottle and carton counted and sorted in about 30 seconds.">
+<meta property="og:url" content="https://howmanydrinks.com/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"How Many Drinks","url":"https://howmanydrinks.com/","description":"Drinks fridge stocktake from a phone photo: counts and categorises every can, bottle and carton.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and a camera","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"isPartOf":{"@type":"CreativeWorkSeries","name":"30 Products 30 Days","url":"https://30products30days.com"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#0d0e10,#eceef0);--mute:light-dark(#5d6168,#9aa0a8);--line:light-dark(#cfd2d6,#2c2f34);--acc:#ff4f00;--up:light-dark(#0b7a3b,#4cc98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;cursor:pointer;font-weight:500}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 8px}
+header h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{min-height:40px;border:0;background:none;padding:0 14px;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="wrap">
+  <h1>How Many Drinks</h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-scan" aria-selected="true">Scan</button>
+    <button role="tab" id="t-hist" aria-selected="false">History</button>
+  </div>
+</header>
+
+<style>
+#scan{padding-bottom:120px}
+.loc{display:grid;gap:6px;margin:8px 0 14px}
+.loc label{font-size:14px;color:var(--mute)}
+.loc input{min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:17px}
+.cam{position:relative;display:grid;place-items:center;gap:10px;text-align:center;min-height:min(56vh,440px);border-radius:20px;background:#0d0e10;color:#eceef0;cursor:pointer;overflow:hidden;padding:20px}
+.cam input{position:absolute;opacity:0;width:1px;height:1px}
+.cam:focus-within{outline:3px solid var(--acc);outline-offset:3px}
+.cam .ring{width:92px;height:92px;border-radius:50%;border:5px solid #eceef0;display:grid;place-items:center}
+.cam .ring i{width:68px;height:68px;border-radius:50%;background:var(--acc)}
+.cam b{font-size:20px;font-weight:500}
+.cam small{color:#9aa0a8;font-size:14px}
+.cam .frame{position:absolute;inset:18px;border-radius:12px;pointer-events:none;background:
+ linear-gradient(#ff4f00,#ff4f00) top left/28px 3px,linear-gradient(#ff4f00,#ff4f00) top left/3px 28px,
+ linear-gradient(#ff4f00,#ff4f00) top right/28px 3px,linear-gradient(#ff4f00,#ff4f00) top right/3px 28px,
+ linear-gradient(#ff4f00,#ff4f00) bottom left/28px 3px,linear-gradient(#ff4f00,#ff4f00) bottom left/3px 28px,
+ linear-gradient(#ff4f00,#ff4f00) bottom right/28px 3px,linear-gradient(#ff4f00,#ff4f00) bottom right/3px 28px;background-repeat:no-repeat}
+.shots{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scroll-snap-type:x mandatory}
+.shots figure{flex:none;margin:0;position:relative;width:132px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#000;scroll-snap-align:start}
+.shots img{width:100%;height:100%;object-fit:contain;display:block}
+.shots button{position:absolute;top:4px;right:4px;min-height:32px;width:32px;padding:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;border:0}
+.shots label{flex:none;width:132px;aspect-ratio:3/4;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute);cursor:pointer;position:relative}
+.shots label input{position:absolute;opacity:0;width:1px;height:1px}
+.tip{color:var(--mute);font-size:14px;margin:8px 0 0}
+</style>
+<main id="scan" class="wrap">
+  <div class="loc">
+    <label for="where">Location</label>
+    <input id="where" list="places" placeholder="e.g. Bar fridge 2" autocomplete="off" enterkeyhint="done">
+    <datalist id="places"></datalist>
+  </div>
+
+  <label class="cam" id="cam">
+    <input type="file" id="shoot" accept="image/*" capture="environment">
+    <span class="frame" aria-hidden="true"></span>
+    <span class="ring" aria-hidden="true"><i></i></span>
+    <b>Scan fridge</b>
+    <small>Doors open, shoot straight on.</small>
+  </label>
+  <p class="tip" style="text-align:center"><label style="text-decoration:underline;cursor:pointer">Upload a photo instead<input type="file" id="upl" accept="image/*" multiple hidden></label></p>
+
+  <div class="shots" id="shots" hidden></div>
+  <p class="tip" id="shotTip" hidden>Big fridge? Add a photo per door or shelf; overlap is fine.</p>
+
+<style>
+#busy{margin-top:16px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+#busy p{margin:0 0 10px;font-weight:500}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .9s linear}
+#err{color:var(--acc);margin:14px 0 0;font-weight:500}
+</style>
+  <div id="busy" hidden role="status" aria-live="polite"><p id="busyT">Counting…</p><div class="bar"><i id="prog"></i></div></div>
+  <p id="err" hidden role="alert"></p>
+
+<style>
+#res{margin-top:22px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.big b{display:block;font-size:34px;font-weight:700;line-height:1}
+.big span{font-size:13px;color:var(--mute)}
+.delta{font-size:14px;font-weight:500}
+.dn{color:var(--acc)}.up{color:var(--up)}
+.cats{display:grid;gap:6px;margin:6px 0 8px}
+.cats div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px}
+.cats s{display:block;height:10px;background:var(--acc);border-radius:3px;text-decoration:none}
+.cats em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.grp h3{font-size:14px;color:var(--mute);margin:20px 0 4px;display:flex;justify-content:space-between}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.item .n{font-weight:500;line-height:1.3}
+.item .m{font-size:13px;color:var(--mute);line-height:1.35}
+.low{color:var(--acc)!important}
+.item.check{box-shadow:inset 3px 0 var(--acc);padding-left:10px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:48px;padding:0;font-size:22px}
+.qty input{width:56px;min-height:48px;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
+.del{border:0;background:none;color:var(--mute);width:40px;padding:0;font-size:18px}
+form.add{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;margin-top:16px}
+form.add input,form.add select{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+form.add select{grid-column:1}
+form.add button{grid-column:2;grid-row:2}
+#notes{font-size:14px;color:var(--mute)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:5;max-width:90vw}
+</style>
+  <section id="res" hidden aria-labelledby="resH">
+    <h2 id="resH" style="font-size:22px"></h2>
+    <div class="big" id="big"></div>
+    <div class="cats" id="cats"></div>
+    <p id="notes"></p>
+    <div id="list"></div>
+    <form class="add" id="add">
+      <input id="an" placeholder="Add a missed drink" aria-label="Drink name" required>
+      <input id="aq" type="number" inputmode="numeric" min="0" value="1" aria-label="Quantity">
+      <select id="ac" aria-label="Category"></select>
+      <button>Add</button>
+    </form>
+  </section>
+</main>
+
+<style>
+#hist{padding-bottom:40px}
+#hist h2{font-size:22px;margin:8px 0 12px}
+#hl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#hl li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+#hl b{font-size:17px}
+#hl small{display:block;color:var(--mute);font-size:13px}
+#hl .row{display:flex;gap:6px}
+</style>
+<section id="hist" class="wrap" hidden aria-labelledby="hh">
+  <h2 id="hh">Saved counts</h2>
+  <ul id="hl"></ul>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+    <button id="expAll">Copy all as CSV</button>
+  </div>
+  <p class="tip">Saved on this phone only.</p>
+</section>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:4}
+.dock .wrap{display:flex;gap:8px;padding:0}
+.dock button{flex:1;min-height:56px;font-size:17px}
+</style>
+<style>
+#live{position:fixed;inset:0;background:#000;z-index:10;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#live video{width:100%;height:100%;object-fit:cover}
+#live .ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px calc(20px + env(safe-area-inset-bottom));background:#000;color:#eceef0}
+#live .ctl button{background:none;border:0;color:#eceef0;min-width:72px}
+#snap{width:76px;height:76px;min-height:0;border-radius:50%!important;border:5px solid #eceef0!important;background:var(--acc)!important;padding:0}
+#snap:active{transform:scale(.94)}
+#liveN{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:6px 14px;border-radius:99px;font-size:15px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .15s}
+footer{padding:28px 0 calc(110px + env(safe-area-inset-bottom));text-align:center;color:var(--mute);font-size:14px}
+footer nav{display:flex;gap:16px;justify-content:center;margin-top:12px}
+footer a{color:var(--mute)}
+a.badge30{display:inline-block;font-weight:500;font-size:13px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+</style>
+<div id="live" hidden role="dialog" aria-label="Camera">
+  <video id="vid" playsinline muted autoplay></video>
+  <span id="liveN">Line up the fridge and tap</span>
+  <div id="flash"></div>
+  <div class="ctl"><button id="liveX">Cancel</button><button id="snap" aria-label="Take photo"></button><button id="liveOk">Done</button></div>
+</div>
+<footer class="wrap">
+  <a class="badge30" href="https://30products30days.com" target="_blank" rel="noopener">Part of 30 Products 30 Days</a>
+  <nav><a href="/privacy">Privacy</a></nav>
+</footer>
+<nav class="dock" id="dock" aria-label="Actions">
+  <div class="wrap">
+    <button id="bAdd" hidden>+ Photo</button>
+    <button id="bCount" class="pri" hidden>Count</button>
+    <button id="bNew" hidden>New</button>
+    <button id="bExp" hidden>Export</button>
+    <button id="bSave" class="pri" hidden>Save</button>
+  </div>
+</nav>
+<div id="toast" hidden role="status"></div>
+
+<script>
+{
+const CATS=['Soft drink','Water','Sparkling water','Juice','Energy drink','Sports drink','Iced tea / coffee','Milk / dairy','Beer','Cider','Wine','Spirits / RTD','Kombucha','Other'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let photos=[],items=[],notes='',state='idle',saved=false,ctrl=null;
+
+$('ac').innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+$('where').value=store.get('fst-loc','');
+$('where').addEventListener('change',()=>{store.set('fst-loc',$('where').value.trim());if(items.length)render()});
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+function err(m){$('err').textContent=m||'';$('err').hidden=!m}
+
+// ---- tabs ----
+function tab(h){const isH=h==='hist';$('scan').hidden=isH;$('hist').hidden=!isH;$('t-scan').setAttribute('aria-selected',!isH);$('t-hist').setAttribute('aria-selected',isH);$('dock').hidden=isH;if(isH)drawHist()}
+$('t-scan').onclick=()=>tab('scan');$('t-hist').onclick=()=>tab('hist');
+
+// ---- photos ----
+async function shrink(file){
+  const img=await createImageBitmap(file).catch(()=>null);if(!img)return file;
+  const sc=Math.min(3,1568/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(img,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85));
+}
+async function addFiles(list){
+  for(const f of list){if(!f.type.startsWith('image/'))continue;const blob=await shrink(f);photos.push({blob,url:URL.createObjectURL(blob)})}
+  if(items.length){items=[];notes='';saved=false;viewingAt=null;render()}  // a new photo starts a new count
+  ui();
+}
+function onPick(e){addFiles([...e.target.files]);e.target.value=''}
+$('shoot').addEventListener('change',onPick);
+$('upl').addEventListener('change',onPick);
+
+// ---- live camera (falls back to the phone camera app if the browser can't stream) ----
+let stream=null,shots=0;
+async function openLive(){
+  if(!navigator.mediaDevices?.getUserMedia)return false;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false})}
+  catch{return false}
+  $('vid').srcObject=stream;$('live').hidden=false;shots=0;liveLabel();return true;
+}
+function liveLabel(){$('liveN').textContent=shots?`${shots} photo${shots>1?'s':''} · add more or tap Done`:'Line up the fridge and tap';$('liveOk').disabled=!shots&&!photos.length}
+function closeLive(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('live').hidden=true}
+$('cam').addEventListener('click',async e=>{
+  if(e.target.id==='shoot')return;
+  e.preventDefault();
+  if(!(await openLive()))$('shoot').click();
+});
+$('snap').onclick=()=>{
+  const v=$('vid');if(!v.videoWidth)return;
+  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+  c.toBlob(b=>{if(b){addFiles([new File([b],'shot.jpg',{type:'image/jpeg'})]);shots++;liveLabel()}},'image/jpeg',.92);
+  const f=$('flash');f.style.opacity=.7;setTimeout(()=>f.style.opacity=0,120);try{navigator.vibrate?.(20)}catch{}
+};
+$('liveX').onclick=closeLive;
+$('liveOk').onclick=closeLive;
+$('shots').addEventListener('change',e=>{if(e.target.type==='file')onPick(e)});
+$('shots').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const p=photos.splice(+b.dataset.i,1)[0];URL.revokeObjectURL(p.url);ui()});
+$('bAdd').onclick=async()=>{if(!(await openLive()))$('more')?.click()};
+
+// ---- dock / layout state ----
+function ui(){
+  const has=photos.length>0,res=items.length>0,busy=state==='busy';
+  $('cam').hidden=has;
+  $('shots').hidden=!has;$('shotTip').hidden=!has||res;
+  $('shots').innerHTML=photos.map((p,i)=>`<figure><img src="${p.url}" alt="Photo ${i+1}"><button data-i="${i}" aria-label="Remove photo ${i+1}">×</button></figure>`).join('')+(has&&!res?`<label>+ Add photo<input type="file" id="more" accept="image/*" capture="environment"></label>`:'');
+  $('bAdd').hidden=!has||res||busy;
+  $('bCount').hidden=!has||res;$('bCount').disabled=busy;
+  $('bCount').textContent=busy?'Counting…':photos.length>1?`Count ${photos.length} photos`:'Count';
+  $('bNew').hidden=!res;$('bExp').hidden=!res;$('bSave').hidden=!res;
+  $('bSave').textContent=saved?'Saved ✓':'Save';$('bSave').disabled=saved;
+  $('dock').hidden=!$('hist').hidden||(!has&&!res);
+  document.body.style.paddingBottom=$('dock').hidden?'0':'calc(80px + env(safe-area-inset-bottom))';
+}
+
+// ---- counting ----
+
+let pt;
+function progress(on){
+  clearInterval(pt);$('busy').hidden=!on;if(!on)return;
+  const t0=Date.now(),est=35000*Math.max(1,Math.sqrt(photos.length));
+  const step=()=>{const f=Math.min(.95,(Date.now()-t0)/est);$('prog').style.width=(f*100)+'%';
+    $('busyT').textContent=f<.3?'Finding shelves…':f<.7?'Counting each row…':'Adding it up…'};
+  step();pt=setInterval(step,900);
+}
+async function run(){
+  if(!photos.length||state==='busy')return;
+  state='busy';err('');ui();progress(true);ctrl=new AbortController();
+  try{
+    const fd=new FormData();photos.forEach((p,i)=>fd.append('photo',p.blob,`photo${i+1}.jpg`));
+    const r=await fetch('/api/count',{method:'POST',body:fd,signal:ctrl.signal});
+    const res=await r.json().catch(()=>({}));
+    if(!r.ok)throw {code:res.error||'server'};
+    const rank={high:0,medium:1,low:2},map=new Map();
+    for(const sh of (Array.isArray(res?.shelves)?res.shelves:[]))for(const x of (Array.isArray(sh?.runs)?sh.runs:[])){
+      if(!x||!x.name)continue;
+      const name=String(x.name).trim(),size=String(x.size||'').trim(),key=(name+'|'+size).toLowerCase();
+      const conf=['high','medium','low'].includes(x.confidence)?x.confidence:'medium',n=Math.max(0,parseInt(x.count)||0);
+      const it=map.get(key)||{id:Date.now()+'-'+map.size,name,size,pack:String(x.pack||''),category:CATS.includes(x.category)?x.category:'Other',count:0,confidence:'high',where:[]};
+      it.count+=n;if(rank[conf]>rank[it.confidence])it.confidence=conf;
+      const w=String(sh.where||'').trim();if(w&&!it.where.includes(w))it.where.push(w);map.set(key,it);
+    }
+    items=[...map.values()].filter(i=>i.count>0).map(i=>({...i,where:i.where.join('; ')}));
+    notes=String(res?.notes||'');saved=false;
+    if(!items.length)err('No drinks found. Try a closer, straighter photo in better light.');
+    else{try{navigator.vibrate?.(60)}catch{}}
+    render();
+    if(items.length)$('res').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+    if(e?.name==='AbortError')err('');
+    else if(e?.code==='rate_limited'||e?.code==='busy')err('Too many counts just now. Wait a minute and try again.');
+    else if(e?.code==='bad_photo'||e?.code==='too_many_photos')err('Use up to 6 photos (JPEG or PNG).');
+    else err('Couldn\'t read the photo. Check your connection and try again.');
+  }finally{state='idle';progress(false);ui()}
+}
+$('bCount').onclick=run;
+
+// ---- results ----
+const loc=()=>$('where').value.trim();
+const keyOf=i=>(i.name+'|'+i.size).toLowerCase();
+function lastFor(place,beforeAt){
+  if(!place)return null;
+  return store.get('fst-hist',[]).find(s=>(s.loc||'').toLowerCase()===place.toLowerCase()&&(!beforeAt||s.at<beforeAt))||null;
+}
+let viewingAt=null;
+function render(){
+  const res=items.length>0;$('res').hidden=!res;ui();if(!res)return;
+  const total=items.reduce((a,b)=>a+b.count,0),prev=lastFor(loc(),viewingAt);
+  const pm=new Map((prev?.items||[]).map(i=>[keyOf(i),i.count]));
+  const pt=prev?prev.items.reduce((a,b)=>a+b.count,0):null;
+  const d=(n,p)=>p==null?'':n===p?'<span class="delta">±0</span>':`<span class="delta ${n<p?'dn':'up'}">${n>p?'+':''}${n-p}</span>`;
+  $('resH').textContent=loc()||'This fridge';
+  const toCheck=items.filter(i=>i.confidence==='low').length;
+  $('big').innerHTML=`<div><b>${total}</b><span>drinks ${pt!=null?d(total,pt):''}</span></div><div><b>${items.length}</b><span>products</span></div><div><b class="${toCheck?'low':''}">${toCheck}</b><span>to check</span></div>`;
+  const by={};items.forEach(it=>(by[it.category]??=[]).push(it));
+  const cats=Object.keys(by).sort((a,b)=>CATS.indexOf(a)-CATS.indexOf(b));
+  const sums=cats.map(c=>[c,by[c].reduce((a,b)=>a+b.count,0)]),max=Math.max(1,...sums.map(s=>s[1]));
+  $('cats').innerHTML=sums.map(([c,n])=>`<div><span>${esc(c)}</span><s style="width:${n/max*100}%"></s><em>${n}</em></div>`).join('');
+  $('notes').textContent=notes+(prev?` Compared with ${new Date(prev.at).toLocaleDateString()}.`:'');
+  $('list').innerHTML=cats.map(c=>`<div class="grp"><h3><span>${esc(c)}</span><span>${by[c].reduce((a,b)=>a+b.count,0)}</span></h3>${by[c].sort((a,b)=>(a.confidence==='low'?0:1)-(b.confidence==='low'?0:1)).map(it=>{
+    const p=pm.has(keyOf(it))?pm.get(keyOf(it)):(prev?0:null);
+    const meta=[it.size,it.pack,it.confidence==='low'?'check this':it.confidence==='medium'?'fairly sure':''].filter(Boolean).join(' · ');
+    return `<div class="item${it.confidence==='low'?' check':''}" data-id="${esc(it.id)}">
+      <div><div class="n">${esc(it.name)} ${d(it.count,p)}</div>${meta?`<div class="m ${it.confidence==='low'?'low':''}">${esc(meta)}</div>`:''}${it.where?`<div class="m">${esc(it.where)}</div>`:''}</div>
+      <div class="qty"><button data-a="-" aria-label="One less ${esc(it.name)}">−</button><input type="number" inputmode="numeric" min="0" value="${it.count}" aria-label="Count of ${esc(it.name)}"><button data-a="+" aria-label="One more ${esc(it.name)}">+</button><button class="del" data-a="x" aria-label="Remove ${esc(it.name)}">✕</button></div></div>`}).join('')}</div>`).join('');
+}
+function edited(){saved=false;render()}
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const it=items.find(x=>x.id===b.closest('.item').dataset.id);if(!it)return;
+  if(b.dataset.a==='+')it.count++;else if(b.dataset.a==='-')it.count=Math.max(0,it.count-1);else items=items.filter(x=>x!==it);
+  it.confidence='high';edited();
+});
+$('list').addEventListener('change',e=>{
+  if(e.target.tagName!=='INPUT')return;const it=items.find(x=>x.id===e.target.closest('.item').dataset.id);
+  if(it){it.count=Math.max(0,parseInt(e.target.value)||0);it.confidence='high';edited()}
+});
+$('add').addEventListener('submit',e=>{
+  e.preventDefault();const name=$('an').value.trim();if(!name)return;
+  items.push({id:Date.now()+'m',name,size:'',pack:'',category:$('ac').value,count:Math.max(0,parseInt($('aq').value)||0),confidence:'high',where:'added by hand'});
+  $('an').value='';$('aq').value=1;edited();
+});
+
+// ---- save / new / export ----
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const q=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+function csv(rows){return['Date,Location,Category,Drink,Size,Count',...rows.map(r=>[r.date,r.loc,r.category,r.name,r.size,String(r.count)].map(q).join(','))].join('\n')}
+function rowsOf(list,place,at){const d=new Date(at);const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  return list.slice().sort((a,b)=>CATS.indexOf(a.category)-CATS.indexOf(b.category)||a.name.localeCompare(b.name)).map(i=>({...i,loc:place,date:ds}))}
+$('bSave').onclick=()=>{
+  const place=loc();if(!place){$('where').focus();toast('Name the location first');return}
+  const h=store.get('fst-hist',[]);h.unshift({at:Date.now(),loc:place,items:items.map(({where,...x})=>x),notes});store.set('fst-hist',h.slice(0,200));
+  const places=[place,...store.get('fst-places',[]).filter(p=>p.toLowerCase()!==place.toLowerCase())].slice(0,40);store.set('fst-places',places);drawPlaces();
+  saved=true;viewingAt=h[0].at;ui();toast('Saved '+place);
+};
+$('bNew').onclick=()=>{
+  if(!saved&&items.length&&!$('bNew').dataset.sure){$('bNew').dataset.sure=1;$('bNew').textContent='Discard?';setTimeout(()=>{delete $('bNew').dataset.sure;ui()},3000);return}
+  delete $('bNew').dataset.sure;
+  ctrl?.abort();photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];items=[];notes='';saved=false;viewingAt=null;
+  $('where').value='';store.set('fst-loc','');err('');render();ui();scrollTo({top:0,behavior:'smooth'});$('where').focus();
+};
+async function exportCsv(text,name){
+  const file=new File([text],name,{type:'text/csv'});
+  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e?.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+$('bExp').onclick=()=>exportCsv(csv(rowsOf(items,loc()||'Unnamed',viewingAt||Date.now())),`stocktake-${(loc()||'fridge').replace(/[^\w-]+/g,'-')}-${today()}.csv`);
+$('expAll').onclick=()=>{const h=store.get('fst-hist',[]);if(!h.length)return toast('Nothing saved yet');exportCsv(csv(h.flatMap(s=>rowsOf(s.items,s.loc||'Unnamed',s.at))),`stocktake-all-${today()}.csv`)};
+
+// ---- history ----
+function drawPlaces(){$('places').innerHTML=store.get('fst-places',[]).map(p=>`<option value="${esc(p)}">`).join('')}
+function drawHist(){
+  const h=store.get('fst-hist',[]);
+  $('hl').innerHTML=h.length?h.map((s,i)=>`<li><div><b>${esc(s.loc||'Unnamed')}</b><small>${s.items.reduce((a,b)=>a+b.count,0)} drinks · ${esc(new Date(s.at).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}))}</small></div><div class="row"><button data-o="${i}">Open</button><button class="del" data-d="${i}" aria-label="Delete this count">✕</button></div></li>`).join(''):'<li style="color:var(--mute)">No saved counts yet.</li>';
+}
+$('hl').addEventListener('click',e=>{
+  const h=store.get('fst-hist',[]),o=e.target.closest('[data-o]'),d=e.target.closest('[data-d]');
+  if(o){const s=h[+o.dataset.o];photos=[];items=s.items.map(x=>({...x,id:x.id||Math.random().toString(36).slice(2),where:''}));notes=s.notes||'';$('where').value=s.loc||'';saved=true;viewingAt=s.at;tab('scan');render();scrollTo({top:0})}
+  if(d){if(d.dataset.sure){h.splice(+d.dataset.d,1);store.set('fst-hist',h);drawHist()}else{d.dataset.sure=1;d.textContent='Delete';d.style.width='auto';setTimeout(drawHist,3000)}}
+});
+drawPlaces();ui();
+
+}
+</script>
+</body>
+</html>
