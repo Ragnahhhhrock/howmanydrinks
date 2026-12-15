@@ -179,6 +179,8 @@ form.add button{grid-column:2;grid-row:2}
 footer{padding:28px 0 calc(110px + env(safe-area-inset-bottom));text-align:center;font:500 14px 'Archivo Narrow',sans-serif}
 footer nav{display:flex;gap:16px;justify-content:center;margin-top:12px}
 .badge30{display:inline-block;border:3px solid var(--ink);padding:6px 12px;font-weight:700;text-decoration:none}
+.drink{display:inline-flex;align-items:center;gap:6px;min-height:44px;background:var(--hl);border:3px solid var(--ink);padding:6px 14px;font:700 15px 'Archivo Narrow',sans-serif;text-decoration:none;color:var(--ink)}.drink:hover{background:#fff}
+footer .support{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:4px solid var(--ink);padding:10px 20px calc(10px + env(safe-area-inset-bottom));z-index:4}
 .dock .wrap{display:flex;gap:8px;padding:0}
 .dock button{flex:1;min-height:56px;font-size:20px;border-width:4px}
@@ -191,7 +193,7 @@ footer nav{display:flex;gap:16px;justify-content:center;margin-top:12px}
   <div class="ctl"><button id="liveX">Cancel</button><button id="snap" aria-label="Take photo"></button><button id="liveOk">Done</button></div>
 </div>
 <footer class="wrap">
-  <a class="badge30" href="https://30products30days.com" target="_blank" rel="noopener">PART OF 30 PRODUCTS 30 DAYS</a>
+  <div class="support"><a class="badge30" href="https://30products30days.com" target="_blank" rel="noopener">PART OF 30 PRODUCTS 30 DAYS</a><a class="drink" href="https://buy.stripe.com/28EdR1fGF5BX3cQ9qIaAw0o" target="_blank" rel="noopener"><span aria-hidden="true">🍾</span> BUY ME A DRINK · $5</a></div>
   <nav><a href="/">HOME</a><a href="/privacy">PRIVACY</a></nav>
 </footer>
 <nav class="dock" id="dock" aria-label="Actions">

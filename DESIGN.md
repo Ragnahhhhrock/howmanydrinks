@@ -39,6 +39,7 @@ There is no dark theme: the sheet stays white so it reads in bright cool rooms.
 - **Total block**: 84px figure left, label stack right (drinks · products, change since last count, to check on highlighter).
 - **Shutter**: 80px circle, highlighter fill, 6px white ring, on the ink camera screen.
 - **Badge**: "PART OF 30 PRODUCTS 30 DAYS", 3px ink border, links to https://30products30days.com.
+- **Buy me a drink**: "🍾 BUY ME A DRINK · $5", highlighter fill, 3px ink border, sits beside the badge in every footer; links to the Stripe payment link (A$5 preset, customer can change). The bottle emoji is the one emoji allowed in the UI.
 
 ## Motion
 
