@@ -281,6 +281,7 @@ $('bAdd').onclick=async()=>{if(!(await openLive()))$('more')?.click()};
 function ui(){
   const has=photos.length>0,res=items.length>0,busy=state==='busy';
   $('cam').hidden=has;
+  document.querySelector('.upl').hidden=has||res;
   $('shots').hidden=!has;$('shotTip').hidden=!has||res;
   $('shots').innerHTML=photos.map((p,i)=>`<figure><img src="${p.url}" alt="Photo ${i+1}"><button data-i="${i}" aria-label="Remove photo ${i+1}">×</button></figure>`).join('')+(has&&!res?`<label>+ Add photo<input type="file" id="more" accept="image/*" capture="environment"></label>`:'');
   $('bAdd').hidden=!has||res||busy;
