@@ -12,10 +12,7 @@ Live: https://howmanydrinks.com
 - Rate limited to 10 counts per minute per visitor
 
 ## Deploy
-Pushing to `main` deploys via GitHub Actions. Repo secrets needed:
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
-- `ANTHROPIC_API_KEY`
+Cloudflare Workers Builds is connected to this repo: every push to `main` deploys (`npx wrangler deploy`). Set the `ANTHROPIC_API_KEY` secret on the Worker in the Cloudflare dashboard (Settings → Variables and secrets).
 
 Model is set by `MODEL` in `wrangler.toml` (default `claude-opus-5-5`; `claude-sonnet-5-5` is cheaper).
 
