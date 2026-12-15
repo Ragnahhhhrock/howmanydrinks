@@ -17,3 +17,7 @@ Cloudflare Workers Builds is connected to this repo: every push to `main` deploy
 Model is set by `MODEL` in `wrangler.toml` (default `claude-opus-5-5`; `claude-sonnet-5-5` is cheaper).
 
 Part of [30 Products 30 Days](https://30products30days.com).
+
+## Analytics
+Google Analytics 4 (`G-YPSNCF1BLC`), loaded first-party through Cloudflare's Google tag gateway at `/metrics/`.
+Events: `cta_click`, `badge_click`, `donate_click`, `guide_pause`/`guide_play` (homepage); `camera_open`, `camera_unavailable`, `photo_added`, `count_start`, `count_complete`, `count_empty`, `count_error`, `count_edit`, `count_save`, `count_new`, `export_csv`, `history_view`, `history_open` (app). Key events: `count_complete`, `count_save`, `donate_click`.

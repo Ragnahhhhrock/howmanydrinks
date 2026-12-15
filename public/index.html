@@ -43,6 +43,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 mark{background:var(--hl);color:var(--ink);padding:0 .12em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script async src="/metrics/?id=G-YPSNCF1BLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-YPSNCF1BLC');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a)gtag('event',a.dataset.ev,{link_location:a.dataset.loc||'',link_url:a.href||''})});</script>
 </head>
 <body>
 
@@ -56,7 +59,7 @@ mark{background:var(--hl);color:var(--ink);padding:0 .12em}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ffe600"/><g stroke="#111" stroke-width="6" stroke-linecap="square"><path d="M16 14v36M27 14v36M38 14v36M49 14v36M9 44l46-24"/></g></svg>HOW MANY DRINKS</a>
-    <nav aria-label="Main"><a href="#how">HOW IT WORKS</a><a href="/privacy">PRIVACY</a><a class="btn" href="/count">COUNT A FRIDGE</a></nav>
+    <nav aria-label="Main"><a href="#how">HOW IT WORKS</a><a href="/privacy">PRIVACY</a><a class="btn" href="/count" data-ev="cta_click" data-loc="nav">COUNT A FRIDGE</a></nav>
   </div>
 </header>
 
@@ -78,7 +81,7 @@ mark{background:var(--hl);color:var(--ink);padding:0 .12em}
       <div class="sheetrow"><span>STOCKTAKE SHEET</span><span>LOCATION: ANY FRIDGE</span><span>COUNTED BY: YOUR PHONE</span></div>
       <h1>Stocktake the fridge in <mark>one photo.</mark></h1>
       <p>Point your phone at a drinks fridge. Every can, bottle and carton is counted and sorted in about 30 seconds, with what changed since your last count.</p>
-      <div class="cta"><a class="btn" href="/count">Count a fridge</a><small>NO SIGN-UP · WORKS IN YOUR PHONE'S BROWSER</small></div>
+      <div class="cta"><a class="btn" href="/count" data-ev="cta_click" data-loc="hero">Count a fridge</a><small>NO SIGN-UP · WORKS IN YOUR PHONE'S BROWSER</small></div>
     </div>
 
 <style>
@@ -214,7 +217,7 @@ mark{background:var(--hl);color:var(--ink);padding:0 .12em}
 .last .btn:hover{background:#fff;color:var(--ink)}
 </style>
 <section class="last">
-  <div class="wrap"><h2>Next stocktake, try one fridge with your phone.</h2><a class="btn" href="/count">Count a fridge</a></div>
+  <div class="wrap"><h2>Next stocktake, try one fridge with your phone.</h2><a class="btn" href="/count" data-ev="cta_click" data-loc="final">Count a fridge</a></div>
 </section>
 </main>
 
@@ -227,7 +230,7 @@ footer nav{display:flex;gap:20px}
 </style>
 <footer>
   <div class="wrap">
-    <div class="support"><a class="badge30" href="https://30products30days.com" target="_blank" rel="noopener">PART OF 30 PRODUCTS 30 DAYS</a><a class="drink" href="https://buy.stripe.com/28EdR1fGF5BX3cQ9qIaAw0o" target="_blank" rel="noopener"><span aria-hidden="true">🍾</span> BUY ME A DRINK · $5</a></div>
+    <div class="support"><a class="badge30" data-ev="badge_click" data-loc="footer" href="https://30products30days.com" target="_blank" rel="noopener">PART OF 30 PRODUCTS 30 DAYS</a><a class="drink" data-ev="donate_click" data-loc="footer" href="https://buy.stripe.com/28EdR1fGF5BX3cQ9qIaAw0o" target="_blank" rel="noopener"><span aria-hidden="true">🍾</span> BUY ME A DRINK · $5</a></div>
     <nav aria-label="Footer"><a href="/privacy">PRIVACY</a><span>© 2026 HOW MANY DRINKS</span></nav>
   </div>
 </footer>
@@ -264,7 +267,7 @@ if(reduce){paused=true;k=3;show(3);gp.textContent='Next step'}
 else show(0);
 gp.onclick=()=>{
   if(reduce){k=(k+1)%plan.length;show(k);return}
-  paused=!paused;clearTimeout(t);gp.textContent=paused?'Play guide':'Pause guide';
+  paused=!paused;clearTimeout(t);gtag('event',paused?'guide_pause':'guide_play',{step:k+1});gp.textContent=paused?'Play guide':'Pause guide';
   if(!paused){k=(k+1)%plan.length;show(k)}
 };
 }

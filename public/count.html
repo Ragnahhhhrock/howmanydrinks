@@ -43,6 +43,9 @@ a{color:var(--ink)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script async src="/metrics/?id=G-YPSNCF1BLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-YPSNCF1BLC');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a)gtag('event',a.dataset.ev,{link_location:a.dataset.loc||'',link_url:a.href||''})});</script>
 </head>
 <body>
 
@@ -193,7 +196,7 @@ footer .support{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
   <div class="ctl"><button id="liveX">Cancel</button><button id="snap" aria-label="Take photo"></button><button id="liveOk">Done</button></div>
 </div>
 <footer class="wrap">
-  <div class="support"><a class="badge30" href="https://30products30days.com" target="_blank" rel="noopener">PART OF 30 PRODUCTS 30 DAYS</a><a class="drink" href="https://buy.stripe.com/28EdR1fGF5BX3cQ9qIaAw0o" target="_blank" rel="noopener"><span aria-hidden="true">🍾</span> BUY ME A DRINK · $5</a></div>
+  <div class="support"><a class="badge30" data-ev="badge_click" data-loc="app_footer" href="https://30products30days.com" target="_blank" rel="noopener">PART OF 30 PRODUCTS 30 DAYS</a><a class="drink" data-ev="donate_click" data-loc="app_footer" href="https://buy.stripe.com/28EdR1fGF5BX3cQ9qIaAw0o" target="_blank" rel="noopener"><span aria-hidden="true">🍾</span> BUY ME A DRINK · $5</a></div>
   <nav><a href="/">HOME</a><a href="/privacy">PRIVACY</a></nav>
 </footer>
 <nav class="dock" id="dock" aria-label="Actions">
@@ -212,6 +215,7 @@ footer .support{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 {
 const CATS=['Soft drink','Water','Sparkling water','Juice','Energy drink','Sports drink','Iced tea / coffee','Milk / dairy','Beer','Cider','Wine','Spirits / RTD','Kombucha','Other'];
 const $=id=>document.getElementById(id);
+const track=(n,p={})=>{try{gtag('event',n,p)}catch{}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let photos=[],items=[],notes='',state='idle',saved=false,ctrl=null;
@@ -224,7 +228,7 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clear
 function err(m){$('err').textContent=m||'';$('err').hidden=!m}
 
 // ---- tabs ----
-function tab(h){const isH=h==='hist';$('scan').hidden=isH;$('hist').hidden=!isH;$('t-scan').setAttribute('aria-selected',!isH);$('t-hist').setAttribute('aria-selected',isH);$('dock').hidden=isH;if(isH)drawHist()}
+function tab(h){const isH=h==='hist';if(isH)track('history_view',{saved_counts:store.get('fst-hist',[]).length});$('scan').hidden=isH;$('hist').hidden=!isH;$('t-scan').setAttribute('aria-selected',!isH);$('t-hist').setAttribute('aria-selected',isH);$('dock').hidden=isH;if(isH)drawHist()}
 $('t-scan').onclick=()=>tab('scan');$('t-hist').onclick=()=>tab('hist');
 
 // ---- photos ----
@@ -235,12 +239,13 @@ async function shrink(file){
   const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(img,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85));
 }
-async function addFiles(list){
-  for(const f of list){if(!f.type.startsWith('image/'))continue;const blob=await shrink(f);photos.push({blob,url:URL.createObjectURL(blob)})}
+async function addFiles(list,source='camera_app'){let added=0;
+  for(const f of list){if(!f.type.startsWith('image/'))continue;const blob=await shrink(f);photos.push({blob,url:URL.createObjectURL(blob)});added++}
+  if(added)track('photo_added',{source,photos:photos.length});
   if(items.length){items=[];notes='';saved=false;viewingAt=null;render()}  // a new photo starts a new count
   ui();
 }
-function onPick(e){addFiles([...e.target.files]);e.target.value=''}
+function onPick(e){addFiles([...e.target.files],e.target.id==='upl'?'upload':'camera_app');e.target.value=''}
 $('shoot').addEventListener('change',onPick);
 $('upl').addEventListener('change',onPick);
 
@@ -249,7 +254,8 @@ let stream=null,shots=0;
 async function openLive(){
   if(!navigator.mediaDevices?.getUserMedia)return false;
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false})}
-  catch{return false}
+  catch(e){track('camera_unavailable',{reason:e?.name||'error'});return false}
+  track('camera_open',{method:'live'});
   $('vid').srcObject=stream;$('live').hidden=false;shots=0;liveLabel();return true;
 }
 function liveLabel(){$('liveN').textContent=shots?`${shots} photo${shots>1?'s':''} · add more or tap Done`:'Line up the fridge and tap';$('liveOk').disabled=!shots&&!photos.length}
@@ -262,7 +268,7 @@ $('cam').addEventListener('click',async e=>{
 $('snap').onclick=()=>{
   const v=$('vid');if(!v.videoWidth)return;
   const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
-  c.toBlob(b=>{if(b){addFiles([new File([b],'shot.jpg',{type:'image/jpeg'})]);shots++;liveLabel()}},'image/jpeg',.92);
+  c.toBlob(b=>{if(b){addFiles([new File([b],'shot.jpg',{type:'image/jpeg'})],'live');shots++;liveLabel()}},'image/jpeg',.92);
   const f=$('flash');f.style.opacity=.7;setTimeout(()=>f.style.opacity=0,120);try{navigator.vibrate?.(20)}catch{}
 };
 $('liveX').onclick=closeLive;
@@ -299,6 +305,7 @@ function progress(on){
 async function run(){
   if(!photos.length||state==='busy')return;
   state='busy';err('');ui();progress(true);ctrl=new AbortController();
+  const t0=Date.now();track('count_start',{photos:photos.length});
   try{
     const fd=new FormData();photos.forEach((p,i)=>fd.append('photo',p.blob,`photo${i+1}.jpg`));
     const r=await fetch('/api/count',{method:'POST',body:fd,signal:ctrl.signal});
@@ -315,11 +322,14 @@ async function run(){
     }
     items=[...map.values()].filter(i=>i.count>0).map(i=>({...i,where:i.where.join('; ')}));
     notes=String(res?.notes||'');saved=false;
+    const tot=items.reduce((a,b)=>a+b.count,0);
+    track(items.length?'count_complete':'count_empty',{photos:photos.length,drinks:tot,products:items.length,to_check:items.filter(i=>i.confidence==='low').length,categories:new Set(items.map(i=>i.category)).size,duration_ms:Date.now()-t0,value:tot});
     if(!items.length)err('No drinks found. Try a closer, straighter photo in better light.');
     else{try{navigator.vibrate?.(60)}catch{}}
     render();
     if(items.length)$('res').scrollIntoView({behavior:'smooth',block:'start'});
   }catch(e){
+    track('count_error',{error:e?.name==='AbortError'?'cancelled':(e?.code||'network'),photos:photos.length});
     if(e?.name==='AbortError')err('');
     else if(e?.code==='rate_limited'||e?.code==='busy')err('Too many counts just now. Wait a minute and try again.');
     else if(e?.code==='bad_photo'||e?.code==='too_many_photos')err('Use up to 6 photos (JPEG or PNG).');
@@ -363,15 +373,17 @@ $('list').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
   const it=items.find(x=>x.id===b.closest('.item').dataset.id);if(!it)return;
   if(b.dataset.a==='+')it.count++;else if(b.dataset.a==='-')it.count=Math.max(0,it.count-1);else items=items.filter(x=>x!==it);
+  track('count_edit',{action:b.dataset.a==='+'?'plus':b.dataset.a==='-'?'minus':'remove',was_flagged:it.confidence==='low'});
   it.confidence='high';edited();
 });
 $('list').addEventListener('change',e=>{
   if(e.target.tagName!=='INPUT')return;const it=items.find(x=>x.id===e.target.closest('.item').dataset.id);
-  if(it){it.count=Math.max(0,parseInt(e.target.value)||0);it.confidence='high';edited()}
+  if(it){track('count_edit',{action:'type',was_flagged:it.confidence==='low'});it.count=Math.max(0,parseInt(e.target.value)||0);it.confidence='high';edited()}
 });
 $('add').addEventListener('submit',e=>{
   e.preventDefault();const name=$('an').value.trim();if(!name)return;
   items.push({id:Date.now()+'m',name,size:'',pack:'',category:$('ac').value,count:Math.max(0,parseInt($('aq').value)||0),confidence:'high',where:'added by hand'});
+  track('count_edit',{action:'add_missed'});
   $('an').value='';$('aq').value=1;edited();
 });
 
@@ -385,21 +397,23 @@ $('bSave').onclick=()=>{
   const place=loc();if(!place){$('where').focus();toast('Name the location first');return}
   const h=store.get('fst-hist',[]);h.unshift({at:Date.now(),loc:place,items:items.map(({where,...x})=>x),notes});store.set('fst-hist',h.slice(0,200));
   const places=[place,...store.get('fst-places',[]).filter(p=>p.toLowerCase()!==place.toLowerCase())].slice(0,40);store.set('fst-places',places);drawPlaces();
+  track('count_save',{drinks:items.reduce((a,b)=>a+b.count,0),products:items.length,repeat_location:h.some((x,i)=>i>0&&(x.loc||'').toLowerCase()===place.toLowerCase()),saved_counts:h.length});
   saved=true;viewingAt=h[0].at;ui();toast('Saved '+place);
 };
 $('bNew').onclick=()=>{
   if(!saved&&items.length&&!$('bNew').dataset.sure){$('bNew').dataset.sure=1;$('bNew').textContent='Discard?';setTimeout(()=>{delete $('bNew').dataset.sure;ui()},3000);return}
-  delete $('bNew').dataset.sure;
+  delete $('bNew').dataset.sure;track('count_new',{was_saved:saved});
   ctrl?.abort();photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];items=[];notes='';saved=false;viewingAt=null;
   $('where').value='';store.set('fst-loc','');err('');render();ui();scrollTo({top:0,behavior:'smooth'});$('where').focus();
 };
-async function exportCsv(text,name){
+async function exportCsv(text,name,scope='one'){
+  const rows=text.split('\n').length-1;
   const file=new File([text],name,{type:'text/csv'});
-  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e?.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:name});track('export_csv',{scope,method:'share',rows});return}}catch(e){if(e?.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();track('export_csv',{scope,method:'download',rows});a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 $('bExp').onclick=()=>exportCsv(csv(rowsOf(items,loc()||'Unnamed',viewingAt||Date.now())),`stocktake-${(loc()||'fridge').replace(/[^\w-]+/g,'-')}-${today()}.csv`);
-$('expAll').onclick=()=>{const h=store.get('fst-hist',[]);if(!h.length)return toast('Nothing saved yet');exportCsv(csv(h.flatMap(s=>rowsOf(s.items,s.loc||'Unnamed',s.at))),`stocktake-all-${today()}.csv`)};
+$('expAll').onclick=()=>{const h=store.get('fst-hist',[]);if(!h.length)return toast('Nothing saved yet');exportCsv(csv(h.flatMap(s=>rowsOf(s.items,s.loc||'Unnamed',s.at))),`stocktake-all-${today()}.csv`,'all')};
 
 // ---- history ----
 function drawPlaces(){$('places').innerHTML=store.get('fst-places',[]).map(p=>`<option value="${esc(p)}">`).join('')}
@@ -409,7 +423,7 @@ function drawHist(){
 }
 $('hl').addEventListener('click',e=>{
   const h=store.get('fst-hist',[]),o=e.target.closest('[data-o]'),d=e.target.closest('[data-d]');
-  if(o){const s=h[+o.dataset.o];photos=[];items=s.items.map(x=>({...x,id:x.id||Math.random().toString(36).slice(2),where:''}));notes=s.notes||'';$('where').value=s.loc||'';saved=true;viewingAt=s.at;tab('scan');render();scrollTo({top:0})}
+  if(o){track('history_open');const s=h[+o.dataset.o];photos=[];items=s.items.map(x=>({...x,id:x.id||Math.random().toString(36).slice(2),where:''}));notes=s.notes||'';$('where').value=s.loc||'';saved=true;viewingAt=s.at;tab('scan');render();scrollTo({top:0})}
   if(d){if(d.dataset.sure){h.splice(+d.dataset.d,1);store.set('fst-hist',h);drawHist()}else{d.dataset.sure=1;d.textContent='Delete';d.style.width='auto';setTimeout(drawHist,3000)}}
 });
 drawPlaces();ui();
