@@ -2,413 +2,269 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#141517">
-<title>How Many Drinks – snap a fridge, get the stock count</title>
-<meta name="description" content="Stocktake drinks fridges in seconds. Point your phone at a fridge and How Many Drinks counts and sorts every can, bottle and carton, then shows what changed since the last count.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Many Drinks – stocktake a drinks fridge in one photo</title>
+<meta name="description" content="Point your phone at a drinks fridge. Every can, bottle and carton is counted and sorted in about 30 seconds, with what changed since your last count. No sign-up.">
 <link rel="canonical" href="https://howmanydrinks.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="How Many Drinks">
-<meta property="og:title" content="How Many Drinks – snap a fridge, get the stock count">
+<meta name="theme-color" content="#FFE600">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="How Many Drinks">
+<meta property="og:title" content="How Many Drinks – stocktake a drinks fridge in one photo">
 <meta property="og:description" content="Point your phone at a drinks fridge. Every can, bottle and carton counted and sorted in about 30 seconds.">
 <meta property="og:url" content="https://howmanydrinks.com/">
+<meta property="og:image" content="https://howmanydrinks.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How Many Drinks: a phone showing a fridge count of 42 drinks on a ruled stock sheet">
+<meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"How Many Drinks","url":"https://howmanydrinks.com/","description":"Drinks fridge stocktake from a phone photo: counts and categorises every can, bottle and carton.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and a camera","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"isPartOf":{"@type":"CreativeWorkSeries","name":"30 Products 30 Days","url":"https://30products30days.com"}}</script>
+<meta name="twitter:title" content="How Many Drinks – stocktake a drinks fridge in one photo">
+<meta name="twitter:description" content="Point your phone at a drinks fridge. Every can, bottle and carton counted and sorted in about 30 seconds.">
+<meta name="twitter:image" content="https://howmanydrinks.com/og-image.png">
+<meta name="twitter:image:alt" content="How Many Drinks: a phone showing a fridge count of 42 drinks on a ruled stock sheet">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"How Many Drinks","url":"https://howmanydrinks.com/"},{"@type":"WebApplication","name":"How Many Drinks","url":"https://howmanydrinks.com/count","description":"Drinks fridge stocktake from a phone photo: counts and categorises every can, bottle and carton, and shows the change since the last count.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and a camera","isAccessibleForFree":true,"inLanguage":"en","image":"https://howmanydrinks.com/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"isPartOf":{"@type":"CreativeWorkSeries","name":"30 Products 30 Days","url":"https://30products30days.com"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#0d0e10,#eceef0);--mute:light-dark(#5d6168,#9aa0a8);--line:light-dark(#cfd2d6,#2c2f34);--acc:#ff4f00;--up:light-dark(#0b7a3b,#4cc98a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
-button,input,select{font:inherit;color:inherit}
-button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;cursor:pointer;font-weight:500}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
-button:disabled{opacity:.45;cursor:default}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px}
-[hidden]{display:none!important}
+:root{--sheet:#fff;--ink:#111;--hl:#ffe600;--rule:#ececec;--muted:#444;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sheet);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Archivo Narrow',Archivo,sans-serif;font-weight:700;margin:0;text-transform:uppercase}
+a{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.n{font-family:'Archivo Narrow',Archivo,sans-serif;font-weight:700;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--hl);border:4px solid var(--ink);color:var(--ink);text-decoration:none;font:700 22px 'Archivo Narrow',sans-serif;padding:8px 24px;text-transform:uppercase}
+.btn:hover{background:#fff}
+mark{background:var(--hl);color:var(--ink);padding:0 .12em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 8px}
-header h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
-.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
-.tabs button{min-height:40px;border:0;background:none;padding:0 14px;font-size:15px}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.top{border-bottom:4px solid var(--ink)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 26px/1 'Archivo Narrow',sans-serif}
+.top nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font:700 16px 'Archivo Narrow',sans-serif}
+.top nav .btn{font-size:16px;border-width:3px;padding:6px 16px;min-height:44px}
 </style>
-<header class="wrap">
-  <h1>How Many Drinks</h1>
-  <div class="tabs" role="tablist">
-    <button role="tab" id="t-scan" aria-selected="true">Scan</button>
-    <button role="tab" id="t-hist" aria-selected="false">History</button>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ffe600"/><g stroke="#111" stroke-width="6" stroke-linecap="square"><path d="M16 14v36M27 14v36M38 14v36M49 14v36M9 44l46-24"/></g></svg>HOW MANY DRINKS</a>
+    <nav aria-label="Main"><a href="#how">HOW IT WORKS</a><a href="/privacy">PRIVACY</a><a class="btn" href="/count">COUNT A FRIDGE</a></nav>
   </div>
 </header>
 
 <style>
-#scan{padding-bottom:120px}
-.loc{display:grid;gap:6px;margin:8px 0 14px}
-.loc label{font-size:14px;color:var(--mute)}
-.loc input{min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:17px}
-.cam{position:relative;display:grid;place-items:center;gap:10px;text-align:center;min-height:min(56vh,440px);border-radius:20px;background:#0d0e10;color:#eceef0;cursor:pointer;overflow:hidden;padding:20px}
-.cam input{position:absolute;opacity:0;width:1px;height:1px}
-.cam:focus-within{outline:3px solid var(--acc);outline-offset:3px}
-.cam .ring{width:92px;height:92px;border-radius:50%;border:5px solid #eceef0;display:grid;place-items:center}
-.cam .ring i{width:68px;height:68px;border-radius:50%;background:var(--acc)}
-.cam b{font-size:20px;font-weight:500}
-.cam small{color:#9aa0a8;font-size:14px}
-.cam .frame{position:absolute;inset:18px;border-radius:12px;pointer-events:none;background:
- linear-gradient(#ff4f00,#ff4f00) top left/28px 3px,linear-gradient(#ff4f00,#ff4f00) top left/3px 28px,
- linear-gradient(#ff4f00,#ff4f00) top right/28px 3px,linear-gradient(#ff4f00,#ff4f00) top right/3px 28px,
- linear-gradient(#ff4f00,#ff4f00) bottom left/28px 3px,linear-gradient(#ff4f00,#ff4f00) bottom left/3px 28px,
- linear-gradient(#ff4f00,#ff4f00) bottom right/28px 3px,linear-gradient(#ff4f00,#ff4f00) bottom right/3px 28px;background-repeat:no-repeat}
-.shots{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scroll-snap-type:x mandatory}
-.shots figure{flex:none;margin:0;position:relative;width:132px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#000;scroll-snap-align:start}
-.shots img{width:100%;height:100%;object-fit:contain;display:block}
-.shots button{position:absolute;top:4px;right:4px;min-height:32px;width:32px;padding:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;border:0}
-.shots label{flex:none;width:132px;aspect-ratio:3/4;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute);cursor:pointer;position:relative}
-.shots label input{position:absolute;opacity:0;width:1px;height:1px}
-.tip{color:var(--mute);font-size:14px;margin:8px 0 0}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:48px;padding-bottom:64px}
+.hero .copy{flex:3 1 460px}
+.sheetrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0;font:700 14px 'Archivo Narrow',sans-serif;margin-bottom:24px}
+.hero h1{font-size:clamp(48px,7.4vw,104px);line-height:.92;letter-spacing:-.02em}
+.hero h1 mark{display:inline-block;line-height:.86;padding:.06em .1em 0}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:24px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:28px}
+.cta small{font:500 15px 'Archivo Narrow',sans-serif}
+.guide{flex:2 1 320px;display:flex;flex-direction:column;align-items:center;gap:18px}
 </style>
-<main id="scan" class="wrap">
-  <div class="loc">
-    <label for="where">Location</label>
-    <input id="where" list="places" placeholder="e.g. Bar fridge 2" autocomplete="off" enterkeyhint="done">
-    <datalist id="places"></datalist>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <div class="sheetrow"><span>STOCKTAKE SHEET</span><span>LOCATION: ANY FRIDGE</span><span>COUNTED BY: YOUR PHONE</span></div>
+      <h1>Stocktake the fridge in <mark>one photo.</mark></h1>
+      <p>Point your phone at a drinks fridge. Every can, bottle and carton is counted and sorted in about 30 seconds, with what changed since your last count.</p>
+      <div class="cta"><a class="btn" href="/count">Count a fridge</a><small>NO SIGN-UP · WORKS IN YOUR PHONE'S BROWSER</small></div>
+    </div>
+
+<style>
+.phone{width:300px;height:620px;border-radius:44px;background:var(--ink);padding:9px;box-shadow:14px 14px 0 var(--hl);flex:none}
+.scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transition:opacity .25s ease-out}
+.scene.on{opacity:1}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;padding:40px 16px 8px;border-bottom:4px solid var(--ink);font:700 20px/1 'Archivo Narrow',sans-serif}
+.sh small{font-size:11px}
+.loc{padding:8px 16px;border-bottom:1px solid var(--ink);font:700 11px 'Archivo Narrow',sans-serif;display:flex;gap:8px}
+.loc span{font:500 14px Archivo,sans-serif;border-bottom:2px solid var(--ink);flex:1}
+.bigscan{flex:1;margin:14px 16px;border:4px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:repeating-linear-gradient(0deg,#fff 0 23px,var(--rule) 23px 24px)}
+.bigscan b{font:700 30px/1 'Archivo Narrow',sans-serif;background:var(--hl);padding:2px 8px}
+.bigscan small{font-size:12px}
+.pbtn{margin:0 16px 22px;border:4px solid var(--ink);background:var(--hl);text-align:center;font:700 18px 'Archivo Narrow',sans-serif;padding:10px 0;position:relative}
+.tap{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(17,17,17,.25);border:3px solid var(--ink);left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);opacity:0}
+.scene.on .tap{animation:tap 1.6s .9s ease-out both}
+@keyframes tap{0%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}30%{opacity:1;transform:translate(-50%,-50%) scale(.8)}60%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}100%{opacity:0}}
+.cam{background:#1a1a1a}
+.fr{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:204px;height:400px;background:#2a2b2d;border:7px solid #3b3c3f;padding:9px 8px;display:flex;flex-direction:column;gap:7px}
+.shelf{flex:1;display:flex;gap:3px;align-items:flex-end;border-bottom:3px solid #55575b;padding-bottom:2px;position:relative}
+.shelf i{flex:1;border-radius:3px 3px 1px 1px}
+.shelf b{position:absolute;right:-30px;top:50%;transform:translateY(-50%) scale(.6);background:var(--hl);color:var(--ink);font:700 13px 'Archivo Narrow',sans-serif;padding:1px 6px;opacity:0}
+.frame{position:absolute;inset:34px 22px 110px;border:4px solid var(--hl)}
+.chip{position:absolute;top:44px;left:50%;transform:translateX(-50%);background:var(--hl);font:700 12px 'Archivo Narrow',sans-serif;padding:4px 10px;white-space:nowrap}
+.shut{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;background:var(--hl);border:5px solid #fff}
+.flash{position:absolute;inset:0;background:#fff;opacity:0}
+.s2.on .flash{animation:flash .5s 1.3s ease-out both}
+.s2.on .shut{animation:press .3s 1.2s ease-out both}
+@keyframes flash{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
+@keyframes press{50%{transform:translateX(-50%) scale(.86)}}
+.scanline{position:absolute;left:0;right:0;height:4px;background:var(--hl);box-shadow:0 0 14px var(--hl);top:0;opacity:0}
+.s3.on .scanline{animation:sweep 2.2s .1s linear both}
+@keyframes sweep{0%{top:0;opacity:1}100%{top:100%;opacity:1}}
+.s3.on .shelf b{animation:tag .25s ease-out both}
+@keyframes tag{to{opacity:1;transform:translateY(-50%) scale(1)}}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 16px;border-bottom:4px solid var(--ink)}
+.tot b{font:700 64px/.82 'Archivo Narrow',sans-serif}
+.tot span{font:700 11px/1.35 'Archivo Narrow',sans-serif;text-align:right}
+.rows .r{display:grid;grid-template-columns:minmax(0,1fr) 30px 28px;gap:6px;align-items:center;padding:5px 16px;border-bottom:1px solid var(--ink);font-size:12px;opacity:0;transform:translateY(6px)}
+.rows .r em{display:block;font-style:normal;font-size:10px;color:var(--muted)}
+.rows .r .c{font:700 11px 'Archivo Narrow',sans-serif;text-align:right}
+.rows .r .q{font:700 18px 'Archivo Narrow',sans-serif;text-align:right}
+.rows .g{padding:5px 16px 3px;border-bottom:2px solid var(--ink);font:700 11px 'Archivo Narrow',sans-serif;display:flex;justify-content:space-between;opacity:0}
+.s4.on .rows>*{animation:rowin .25s ease-out both}
+@keyframes rowin{to{opacity:1;transform:none}}
+.dockm{margin-top:auto;display:flex;gap:6px;padding:10px 16px 20px;border-top:4px solid var(--ink)}
+.dockm div{flex:1;border:3px solid var(--ink);text-align:center;font:700 15px 'Archivo Narrow',sans-serif;padding:7px 0;position:relative}
+.dockm .y{background:var(--hl)}
+.toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;font:700 13px 'Archivo Narrow',sans-serif;padding:6px 12px;white-space:nowrap;opacity:0}
+.s5.on .toast{animation:rowin .25s .9s ease-out both}
+.s5.on .tap{animation:tap 1.2s .2s ease-out both}
+.steps{display:flex;gap:0;border:3px solid var(--ink);width:min(320px,100%)}
+.steps span{flex:1;text-align:center;font:700 15px 'Archivo Narrow',sans-serif;padding:8px 0;border-left:3px solid var(--ink);transition:background .2s}
+.steps span:first-child{border-left:0}
+.steps span.on{background:var(--hl)}
+.say{font:500 16px 'Archivo Narrow',sans-serif;min-height:1.5em;text-align:center;margin:-6px 0 0}
+.gbtn{background:none;border:0;font:500 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;color:var(--ink)}
+</style>
+    <figure class="guide" aria-label="Animated guide: how a count works">
+      <div class="phone"><div class="scr" id="scr">
+        <div class="scene s1 on">
+          <div class="sh">HOW MANY DRINKS <small>HISTORY</small></div>
+          <div class="loc">LOCATION <span>Bar fridge 2</span></div>
+          <div class="bigscan"><svg width="86" height="46" viewBox="0 0 120 64" aria-hidden="true"><g stroke="#111" stroke-width="7" stroke-linecap="round"><line x1="14" y1="6" x2="14" y2="58"/><line x1="36" y1="6" x2="36" y2="58"/><line x1="58" y1="6" x2="58" y2="58"/><line x1="80" y1="6" x2="80" y2="58"/><line x1="4" y1="50" x2="96" y2="12"/></g></svg><b>SCAN FRIDGE</b><small>Doors open, shoot straight on</small></div>
+          <div class="pbtn">SCAN<span class="tap"></span></div>
+        </div>
+        <div class="scene s2 cam"><div class="fr" data-fridge></div><div class="frame"></div><div class="chip">LINE UP THE FRIDGE AND TAP</div><div class="shut"></div><div class="flash"></div></div>
+        <div class="scene s3 cam"><div class="fr" data-fridge data-tags><div class="scanline"></div></div><div class="chip" id="cnt">COUNTING… 0</div></div>
+        <div class="scene s4"><div class="sh">BAR FRIDGE 2 <small>15 DEC</small></div>
+          <div class="tot"><b>42</b><span>DRINKS · 7 PRODUCTS<br>+8 SINCE 8 DEC<br><mark>1 TO CHECK</mark></span></div>
+          <div class="rows" data-rows></div>
+          <div class="dockm"><div>EXPORT</div><div class="y">SAVE</div></div>
+        </div>
+        <div class="scene s5"><div class="sh">BAR FRIDGE 2 <small>15 DEC</small></div>
+          <div class="tot"><b>42</b><span>DRINKS · 7 PRODUCTS<br>+8 SINCE 8 DEC<br>CHECKED</span></div>
+          <div class="rows" data-rows data-done></div>
+          <div class="dockm"><div>EXPORT</div><div class="y">SAVED ✓<span class="tap"></span></div></div>
+          <div class="toast">SAVED BAR FRIDGE 2</div>
+        </div>
+      </div></div>
+      <div class="steps" aria-hidden="true"><span class="on" data-st="0">1 SCAN</span><span data-st="1">2 CHECK</span><span data-st="2">3 SAVE</span></div>
+      <p class="say" id="say" aria-live="off">Tap Scan and point at the fridge.</p>
+      <button class="gbtn" id="gp" type="button">Pause guide</button>
+    </figure>
   </div>
-
-  <label class="cam" id="cam">
-    <input type="file" id="shoot" accept="image/*" capture="environment">
-    <span class="frame" aria-hidden="true"></span>
-    <span class="ring" aria-hidden="true"><i></i></span>
-    <b>Scan fridge</b>
-    <small>Doors open, shoot straight on.</small>
-  </label>
-  <p class="tip" style="text-align:center"><label style="text-decoration:underline;cursor:pointer">Upload a photo instead<input type="file" id="upl" accept="image/*" multiple hidden></label></p>
-
-  <div class="shots" id="shots" hidden></div>
-  <p class="tip" id="shotTip" hidden>Big fridge? Add a photo per door or shelf; overlap is fine.</p>
-
-<style>
-#busy{margin-top:16px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-#busy p{margin:0 0 10px;font-weight:500}
-.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .9s linear}
-#err{color:var(--acc);margin:14px 0 0;font-weight:500}
-</style>
-  <div id="busy" hidden role="status" aria-live="polite"><p id="busyT">Counting…</p><div class="bar"><i id="prog"></i></div></div>
-  <p id="err" hidden role="alert"></p>
-
-<style>
-#res{margin-top:22px}
-.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
-.big div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.big b{display:block;font-size:34px;font-weight:700;line-height:1}
-.big span{font-size:13px;color:var(--mute)}
-.delta{font-size:14px;font-weight:500}
-.dn{color:var(--acc)}.up{color:var(--up)}
-.cats{display:grid;gap:6px;margin:6px 0 8px}
-.cats div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px}
-.cats s{display:block;height:10px;background:var(--acc);border-radius:3px;text-decoration:none}
-.cats em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.grp h3{font-size:14px;color:var(--mute);margin:20px 0 4px;display:flex;justify-content:space-between}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.item .n{font-weight:500;line-height:1.3}
-.item .m{font-size:13px;color:var(--mute);line-height:1.35}
-.low{color:var(--acc)!important}
-.item.check{box-shadow:inset 3px 0 var(--acc);padding-left:10px}
-.qty{display:flex;align-items:center;gap:4px}
-.qty button{width:48px;padding:0;font-size:22px}
-.qty input{width:56px;min-height:48px;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
-.del{border:0;background:none;color:var(--mute);width:40px;padding:0;font-size:18px}
-form.add{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;margin-top:16px}
-form.add input,form.add select{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
-form.add select{grid-column:1}
-form.add button{grid-column:2;grid-row:2}
-#notes{font-size:14px;color:var(--mute)}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:5;max-width:90vw}
-</style>
-  <section id="res" hidden aria-labelledby="resH">
-    <h2 id="resH" style="font-size:22px"></h2>
-    <div class="big" id="big"></div>
-    <div class="cats" id="cats"></div>
-    <p id="notes"></p>
-    <div id="list"></div>
-    <form class="add" id="add">
-      <input id="an" placeholder="Add a missed drink" aria-label="Drink name" required>
-      <input id="aq" type="number" inputmode="numeric" min="0" value="1" aria-label="Quantity">
-      <select id="ac" aria-label="Category"></select>
-      <button>Add</button>
-    </form>
-  </section>
-</main>
-
-<style>
-#hist{padding-bottom:40px}
-#hist h2{font-size:22px;margin:8px 0 12px}
-#hl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#hl li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
-#hl b{font-size:17px}
-#hl small{display:block;color:var(--mute);font-size:13px}
-#hl .row{display:flex;gap:6px}
-</style>
-<section id="hist" class="wrap" hidden aria-labelledby="hh">
-  <h2 id="hh">Saved counts</h2>
-  <ul id="hl"></ul>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-    <button id="expAll">Copy all as CSV</button>
-  </div>
-  <p class="tip">Saved on this phone only.</p>
 </section>
 
 <style>
-.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:4}
-.dock .wrap{display:flex;gap:8px;padding:0}
-.dock button{flex:1;min-height:56px;font-size:17px}
+.how{border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
+.how h2,.bh h2{font-size:clamp(34px,4.6vw,60px);line-height:1;padding:22px 0}
+.how h2{border-bottom:2px solid var(--ink)}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.how li{padding:24px 24px 30px 0;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
+.how li>b{font:700 64px/.9 'Archivo Narrow',sans-serif}
+.how h3{font-size:26px;margin-bottom:6px}
+.how p,.bh p{margin:0}
 </style>
-<style>
-#live{position:fixed;inset:0;background:#000;z-index:10;display:grid;grid-template-rows:minmax(0,1fr) auto}
-#live video{width:100%;height:100%;object-fit:cover}
-#live .ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px calc(20px + env(safe-area-inset-bottom));background:#000;color:#eceef0}
-#live .ctl button{background:none;border:0;color:#eceef0;min-width:72px}
-#snap{width:76px;height:76px;min-height:0;border-radius:50%!important;border:5px solid #eceef0!important;background:var(--acc)!important;padding:0}
-#snap:active{transform:scale(.94)}
-#liveN{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:6px 14px;border-radius:99px;font-size:15px}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .15s}
-footer{padding:28px 0 calc(110px + env(safe-area-inset-bottom));text-align:center;color:var(--mute);font-size:14px}
-footer nav{display:flex;gap:16px;justify-content:center;margin-top:12px}
-footer a{color:var(--mute)}
-a.badge30{display:inline-block;font-weight:500;font-size:13px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px}
-</style>
-<div id="live" hidden role="dialog" aria-label="Camera">
-  <video id="vid" playsinline muted autoplay></video>
-  <span id="liveN">Line up the fridge and tap</span>
-  <div id="flash"></div>
-  <div class="ctl"><button id="liveX">Cancel</button><button id="snap" aria-label="Take photo"></button><button id="liveOk">Done</button></div>
-</div>
-<footer class="wrap">
-  <a class="badge30" href="https://30products30days.com" target="_blank" rel="noopener">Part of 30 Products 30 Days</a>
-  <nav><a href="/privacy">Privacy</a></nav>
-</footer>
-<nav class="dock" id="dock" aria-label="Actions">
+<section class="how" id="how">
   <div class="wrap">
-    <button id="bAdd" hidden>+ Photo</button>
-    <button id="bCount" class="pri" hidden>Count</button>
-    <button id="bNew" hidden>New</button>
-    <button id="bExp" hidden>Export</button>
-    <button id="bSave" class="pri" hidden>Save</button>
+    <h2>How it works</h2>
+    <ol>
+      <li><b>1</b><div><h3>Scan</h3><p>Open the doors and take one photo per door. Stacked cans and door racks count too.</p></div></li>
+      <li><b>2</b><div><h3>Check</h3><p>Anything it isn't sure of is <mark>highlighted</mark> at the top. Fix a number with one tap.</p></div></li>
+      <li><b>3</b><div><h3>Save and export</h3><p>Counts are saved by location with the change since last time. Export a CSV for your order sheet.</p></div></li>
+    </ol>
   </div>
-</nav>
-<div id="toast" hidden role="status"></div>
+</section>
+
+<style>
+.bh{padding:56px 0 72px}
+.bh .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));border-top:4px solid var(--ink)}
+.bh .g div{padding:18px 20px 22px 0;border-bottom:1px solid var(--ink)}
+.bh h3{font-size:22px;margin-bottom:6px}
+</style>
+<section class="bh">
+  <div class="wrap">
+    <h2>Built for the back of house</h2>
+    <div class="g">
+      <div><h3>One-handed</h3><p>Big buttons along the bottom of the screen, for when the other hand is holding the door.</p></div>
+      <div><h3>See what moved</h3><p>Each product shows the change since the last count at that location.</p></div>
+      <div><h3>Stays on your phone</h3><p>No account. Photos are used only to count and aren't stored.</p></div>
+      <div><h3>Spreadsheet-ready</h3><p>Export one fridge or every saved count as a CSV.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.last{background:var(--hl);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
+.last .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-top:56px;padding-bottom:56px}
+.last h2{font-size:clamp(34px,5vw,66px);line-height:.95;max-width:13em}
+.last .btn{background:var(--ink);color:var(--hl)}
+.last .btn:hover{background:#fff;color:var(--ink)}
+</style>
+<section class="last">
+  <div class="wrap"><h2>Next stocktake, try one fridge with your phone.</h2><a class="btn" href="/count">Count a fridge</a></div>
+</section>
+</main>
+
+<style>
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:28px;padding-bottom:40px;font:500 15px 'Archivo Narrow',sans-serif}
+.badge30{border:3px solid var(--ink);padding:7px 14px;font-weight:700;text-decoration:none}
+footer nav{display:flex;gap:20px}
+</style>
+<footer>
+  <div class="wrap">
+    <a class="badge30" href="https://30products30days.com" target="_blank" rel="noopener">PART OF 30 PRODUCTS 30 DAYS</a>
+    <nav aria-label="Footer"><a href="/privacy">PRIVACY</a><span>© 2026 HOW MANY DRINKS</span></nav>
+  </div>
+</footer>
 
 <script>
 {
-const CATS=['Soft drink','Water','Sparkling water','Juice','Energy drink','Sports drink','Iced tea / coffee','Milk / dairy','Beer','Cider','Wine','Spirits / RTD','Kombucha','Other'];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let photos=[],items=[],notes='',state='idle',saved=false,ctrl=null;
-
-$('ac').innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
-$('where').value=store.get('fst-loc','');
-$('where').addEventListener('change',()=>{store.set('fst-loc',$('where').value.trim());if(items.length)render()});
-
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
-function err(m){$('err').textContent=m||'';$('err').hidden=!m}
-
-// ---- tabs ----
-function tab(h){const isH=h==='hist';$('scan').hidden=isH;$('hist').hidden=!isH;$('t-scan').setAttribute('aria-selected',!isH);$('t-hist').setAttribute('aria-selected',isH);$('dock').hidden=isH;if(isH)drawHist()}
-$('t-scan').onclick=()=>tab('scan');$('t-hist').onclick=()=>tab('hist');
-
-// ---- photos ----
-async function shrink(file){
-  const img=await createImageBitmap(file).catch(()=>null);if(!img)return file;
-  const sc=Math.min(3,1568/Math.max(img.width,img.height));
-  const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
-  const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(img,0,0,c.width,c.height);
-  return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85));
-}
-async function addFiles(list){
-  for(const f of list){if(!f.type.startsWith('image/'))continue;const blob=await shrink(f);photos.push({blob,url:URL.createObjectURL(blob)})}
-  if(items.length){items=[];notes='';saved=false;viewingAt=null;render()}  // a new photo starts a new count
-  ui();
-}
-function onPick(e){addFiles([...e.target.files]);e.target.value=''}
-$('shoot').addEventListener('change',onPick);
-$('upl').addEventListener('change',onPick);
-
-// ---- live camera (falls back to the phone camera app if the browser can't stream) ----
-let stream=null,shots=0;
-async function openLive(){
-  if(!navigator.mediaDevices?.getUserMedia)return false;
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false})}
-  catch{return false}
-  $('vid').srcObject=stream;$('live').hidden=false;shots=0;liveLabel();return true;
-}
-function liveLabel(){$('liveN').textContent=shots?`${shots} photo${shots>1?'s':''} · add more or tap Done`:'Line up the fridge and tap';$('liveOk').disabled=!shots&&!photos.length}
-function closeLive(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('live').hidden=true}
-$('cam').addEventListener('click',async e=>{
-  if(e.target.id==='shoot')return;
-  e.preventDefault();
-  if(!(await openLive()))$('shoot').click();
+const cols=['#f5c400','#2a8c8c','#c9852b','#e8d9a8','#1f7a3a','#b3261e','#e86a8a'];
+document.querySelectorAll('[data-fridge]').forEach(f=>{
+  const tags=f.hasAttribute('data-tags');
+  f.insertAdjacentHTML('afterbegin',cols.map((c,i)=>`<div class="shelf">${Array(6).fill(`<i style="background:${c};height:${i%2?92:64}%"></i>`).join('')}${tags?`<b style="animation-delay:${.25+i*.3}s">6</b>`:''}</div>`).join(''));
 });
-$('snap').onclick=()=>{
-  const v=$('vid');if(!v.videoWidth)return;
-  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
-  c.toBlob(b=>{if(b){addFiles([new File([b],'shot.jpg',{type:'image/jpeg'})]);shots++;liveLabel()}},'image/jpeg',.92);
-  const f=$('flash');f.style.opacity=.7;setTimeout(()=>f.style.opacity=0,120);try{navigator.vibrate?.(20)}catch{}
+const rows=[['BEER',30],['Teal-label stubby','330ml bottle · check this','+6',6,1],['Corona Extra','355ml bottle','−2',6],['Victoria Bitter','375ml can','±0',6],['Amber stubby','330ml bottle','±0',6],['Red-label stubby','330ml bottle','+1',6],['SOFT DRINK',12],['Solo','375ml can','−3',6],['Kirks Pasito','375ml can','+6',6]];
+document.querySelectorAll('[data-rows]').forEach(r=>{
+  const done=r.hasAttribute('data-done');
+  r.innerHTML=rows.map((x,i)=>{const dl=`style="animation-delay:${.15+i*.14}s"`;
+    return x.length===2?`<div class="g" ${dl}><span>${x[0]}</span><span>${x[1]}</span></div>`
+      :`<div class="r" ${dl}><div><span${x[4]&&!done?' style="background:#ffe600"':''}>${x[0]}</span><em>${x[1]}</em></div><span class="c">${x[2]}</span><span class="q">${x[3]}</span></div>`}).join('');
+  if(done)r.querySelectorAll('.r,.g').forEach(e=>{e.style.opacity=1;e.style.transform='none'});
+});
+const scenes=[...document.querySelectorAll('#scr .scene')],steps=[...document.querySelectorAll('[data-st]')];
+const plan=[[0,2600,0,'Tap Scan and point at the fridge.'],[1,2600,0,'Line it up and take a photo of each door.'],[2,2800,1,'It counts every shelf, row by row.'],[3,3400,1,'Check the highlighted item, fix numbers with + and −.'],[4,2600,2,'Save it by location. Next time you see what changed.']];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let k=0,t=null,paused=false;
+function show(i){
+  const [s,ms,st,txt]=plan[i];
+  scenes.forEach((e,j)=>e.classList.toggle('on',j===s));
+  steps.forEach((e,j)=>e.classList.toggle('on',j===st));
+  document.getElementById('say').textContent=txt;
+  if(s===2){let n=0;const c=document.getElementById('cnt');const iv=setInterval(()=>{n=Math.min(42,n+3);c.textContent='COUNTING… '+n;if(n>=42){clearInterval(iv);c.textContent='42 COUNTED'}},140)}
+  if(!paused)t=setTimeout(()=>{k=(k+1)%plan.length;show(k)},ms);
+}
+const gp=document.getElementById('gp');
+if(reduce){paused=true;k=3;show(3);gp.textContent='Next step'}
+else show(0);
+gp.onclick=()=>{
+  if(reduce){k=(k+1)%plan.length;show(k);return}
+  paused=!paused;clearTimeout(t);gp.textContent=paused?'Play guide':'Pause guide';
+  if(!paused){k=(k+1)%plan.length;show(k)}
 };
-$('liveX').onclick=closeLive;
-$('liveOk').onclick=closeLive;
-$('shots').addEventListener('change',e=>{if(e.target.type==='file')onPick(e)});
-$('shots').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const p=photos.splice(+b.dataset.i,1)[0];URL.revokeObjectURL(p.url);ui()});
-$('bAdd').onclick=async()=>{if(!(await openLive()))$('more')?.click()};
-
-// ---- dock / layout state ----
-function ui(){
-  const has=photos.length>0,res=items.length>0,busy=state==='busy';
-  $('cam').hidden=has;
-  $('shots').hidden=!has;$('shotTip').hidden=!has||res;
-  $('shots').innerHTML=photos.map((p,i)=>`<figure><img src="${p.url}" alt="Photo ${i+1}"><button data-i="${i}" aria-label="Remove photo ${i+1}">×</button></figure>`).join('')+(has&&!res?`<label>+ Add photo<input type="file" id="more" accept="image/*" capture="environment"></label>`:'');
-  $('bAdd').hidden=!has||res||busy;
-  $('bCount').hidden=!has||res;$('bCount').disabled=busy;
-  $('bCount').textContent=busy?'Counting…':photos.length>1?`Count ${photos.length} photos`:'Count';
-  $('bNew').hidden=!res;$('bExp').hidden=!res;$('bSave').hidden=!res;
-  $('bSave').textContent=saved?'Saved ✓':'Save';$('bSave').disabled=saved;
-  $('dock').hidden=!$('hist').hidden||(!has&&!res);
-  document.body.style.paddingBottom=$('dock').hidden?'0':'calc(80px + env(safe-area-inset-bottom))';
-}
-
-// ---- counting ----
-
-let pt;
-function progress(on){
-  clearInterval(pt);$('busy').hidden=!on;if(!on)return;
-  const t0=Date.now(),est=35000*Math.max(1,Math.sqrt(photos.length));
-  const step=()=>{const f=Math.min(.95,(Date.now()-t0)/est);$('prog').style.width=(f*100)+'%';
-    $('busyT').textContent=f<.3?'Finding shelves…':f<.7?'Counting each row…':'Adding it up…'};
-  step();pt=setInterval(step,900);
-}
-async function run(){
-  if(!photos.length||state==='busy')return;
-  state='busy';err('');ui();progress(true);ctrl=new AbortController();
-  try{
-    const fd=new FormData();photos.forEach((p,i)=>fd.append('photo',p.blob,`photo${i+1}.jpg`));
-    const r=await fetch('/api/count',{method:'POST',body:fd,signal:ctrl.signal});
-    const res=await r.json().catch(()=>({}));
-    if(!r.ok)throw {code:res.error||'server'};
-    const rank={high:0,medium:1,low:2},map=new Map();
-    for(const sh of (Array.isArray(res?.shelves)?res.shelves:[]))for(const x of (Array.isArray(sh?.runs)?sh.runs:[])){
-      if(!x||!x.name)continue;
-      const name=String(x.name).trim(),size=String(x.size||'').trim(),key=(name+'|'+size).toLowerCase();
-      const conf=['high','medium','low'].includes(x.confidence)?x.confidence:'medium',n=Math.max(0,parseInt(x.count)||0);
-      const it=map.get(key)||{id:Date.now()+'-'+map.size,name,size,pack:String(x.pack||''),category:CATS.includes(x.category)?x.category:'Other',count:0,confidence:'high',where:[]};
-      it.count+=n;if(rank[conf]>rank[it.confidence])it.confidence=conf;
-      const w=String(sh.where||'').trim();if(w&&!it.where.includes(w))it.where.push(w);map.set(key,it);
-    }
-    items=[...map.values()].filter(i=>i.count>0).map(i=>({...i,where:i.where.join('; ')}));
-    notes=String(res?.notes||'');saved=false;
-    if(!items.length)err('No drinks found. Try a closer, straighter photo in better light.');
-    else{try{navigator.vibrate?.(60)}catch{}}
-    render();
-    if(items.length)$('res').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(e){
-    if(e?.name==='AbortError')err('');
-    else if(e?.code==='rate_limited'||e?.code==='busy')err('Too many counts just now. Wait a minute and try again.');
-    else if(e?.code==='bad_photo'||e?.code==='too_many_photos')err('Use up to 6 photos (JPEG or PNG).');
-    else err('Couldn\'t read the photo. Check your connection and try again.');
-  }finally{state='idle';progress(false);ui()}
-}
-$('bCount').onclick=run;
-
-// ---- results ----
-const loc=()=>$('where').value.trim();
-const keyOf=i=>(i.name+'|'+i.size).toLowerCase();
-function lastFor(place,beforeAt){
-  if(!place)return null;
-  return store.get('fst-hist',[]).find(s=>(s.loc||'').toLowerCase()===place.toLowerCase()&&(!beforeAt||s.at<beforeAt))||null;
-}
-let viewingAt=null;
-function render(){
-  const res=items.length>0;$('res').hidden=!res;ui();if(!res)return;
-  const total=items.reduce((a,b)=>a+b.count,0),prev=lastFor(loc(),viewingAt);
-  const pm=new Map((prev?.items||[]).map(i=>[keyOf(i),i.count]));
-  const pt=prev?prev.items.reduce((a,b)=>a+b.count,0):null;
-  const d=(n,p)=>p==null?'':n===p?'<span class="delta">±0</span>':`<span class="delta ${n<p?'dn':'up'}">${n>p?'+':''}${n-p}</span>`;
-  $('resH').textContent=loc()||'This fridge';
-  const toCheck=items.filter(i=>i.confidence==='low').length;
-  $('big').innerHTML=`<div><b>${total}</b><span>drinks ${pt!=null?d(total,pt):''}</span></div><div><b>${items.length}</b><span>products</span></div><div><b class="${toCheck?'low':''}">${toCheck}</b><span>to check</span></div>`;
-  const by={};items.forEach(it=>(by[it.category]??=[]).push(it));
-  const cats=Object.keys(by).sort((a,b)=>CATS.indexOf(a)-CATS.indexOf(b));
-  const sums=cats.map(c=>[c,by[c].reduce((a,b)=>a+b.count,0)]),max=Math.max(1,...sums.map(s=>s[1]));
-  $('cats').innerHTML=sums.map(([c,n])=>`<div><span>${esc(c)}</span><s style="width:${n/max*100}%"></s><em>${n}</em></div>`).join('');
-  $('notes').textContent=notes+(prev?` Compared with ${new Date(prev.at).toLocaleDateString()}.`:'');
-  $('list').innerHTML=cats.map(c=>`<div class="grp"><h3><span>${esc(c)}</span><span>${by[c].reduce((a,b)=>a+b.count,0)}</span></h3>${by[c].sort((a,b)=>(a.confidence==='low'?0:1)-(b.confidence==='low'?0:1)).map(it=>{
-    const p=pm.has(keyOf(it))?pm.get(keyOf(it)):(prev?0:null);
-    const meta=[it.size,it.pack,it.confidence==='low'?'check this':it.confidence==='medium'?'fairly sure':''].filter(Boolean).join(' · ');
-    return `<div class="item${it.confidence==='low'?' check':''}" data-id="${esc(it.id)}">
-      <div><div class="n">${esc(it.name)} ${d(it.count,p)}</div>${meta?`<div class="m ${it.confidence==='low'?'low':''}">${esc(meta)}</div>`:''}${it.where?`<div class="m">${esc(it.where)}</div>`:''}</div>
-      <div class="qty"><button data-a="-" aria-label="One less ${esc(it.name)}">−</button><input type="number" inputmode="numeric" min="0" value="${it.count}" aria-label="Count of ${esc(it.name)}"><button data-a="+" aria-label="One more ${esc(it.name)}">+</button><button class="del" data-a="x" aria-label="Remove ${esc(it.name)}">✕</button></div></div>`}).join('')}</div>`).join('');
-}
-function edited(){saved=false;render()}
-$('list').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-a]');if(!b)return;
-  const it=items.find(x=>x.id===b.closest('.item').dataset.id);if(!it)return;
-  if(b.dataset.a==='+')it.count++;else if(b.dataset.a==='-')it.count=Math.max(0,it.count-1);else items=items.filter(x=>x!==it);
-  it.confidence='high';edited();
-});
-$('list').addEventListener('change',e=>{
-  if(e.target.tagName!=='INPUT')return;const it=items.find(x=>x.id===e.target.closest('.item').dataset.id);
-  if(it){it.count=Math.max(0,parseInt(e.target.value)||0);it.confidence='high';edited()}
-});
-$('add').addEventListener('submit',e=>{
-  e.preventDefault();const name=$('an').value.trim();if(!name)return;
-  items.push({id:Date.now()+'m',name,size:'',pack:'',category:$('ac').value,count:Math.max(0,parseInt($('aq').value)||0),confidence:'high',where:'added by hand'});
-  $('an').value='';$('aq').value=1;edited();
-});
-
-// ---- save / new / export ----
-function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-const q=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
-function csv(rows){return['Date,Location,Category,Drink,Size,Count',...rows.map(r=>[r.date,r.loc,r.category,r.name,r.size,String(r.count)].map(q).join(','))].join('\n')}
-function rowsOf(list,place,at){const d=new Date(at);const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  return list.slice().sort((a,b)=>CATS.indexOf(a.category)-CATS.indexOf(b.category)||a.name.localeCompare(b.name)).map(i=>({...i,loc:place,date:ds}))}
-$('bSave').onclick=()=>{
-  const place=loc();if(!place){$('where').focus();toast('Name the location first');return}
-  const h=store.get('fst-hist',[]);h.unshift({at:Date.now(),loc:place,items:items.map(({where,...x})=>x),notes});store.set('fst-hist',h.slice(0,200));
-  const places=[place,...store.get('fst-places',[]).filter(p=>p.toLowerCase()!==place.toLowerCase())].slice(0,40);store.set('fst-places',places);drawPlaces();
-  saved=true;viewingAt=h[0].at;ui();toast('Saved '+place);
-};
-$('bNew').onclick=()=>{
-  if(!saved&&items.length&&!$('bNew').dataset.sure){$('bNew').dataset.sure=1;$('bNew').textContent='Discard?';setTimeout(()=>{delete $('bNew').dataset.sure;ui()},3000);return}
-  delete $('bNew').dataset.sure;
-  ctrl?.abort();photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];items=[];notes='';saved=false;viewingAt=null;
-  $('where').value='';store.set('fst-loc','');err('');render();ui();scrollTo({top:0,behavior:'smooth'});$('where').focus();
-};
-async function exportCsv(text,name){
-  const file=new File([text],name,{type:'text/csv'});
-  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e?.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-}
-$('bExp').onclick=()=>exportCsv(csv(rowsOf(items,loc()||'Unnamed',viewingAt||Date.now())),`stocktake-${(loc()||'fridge').replace(/[^\w-]+/g,'-')}-${today()}.csv`);
-$('expAll').onclick=()=>{const h=store.get('fst-hist',[]);if(!h.length)return toast('Nothing saved yet');exportCsv(csv(h.flatMap(s=>rowsOf(s.items,s.loc||'Unnamed',s.at))),`stocktake-all-${today()}.csv`)};
-
-// ---- history ----
-function drawPlaces(){$('places').innerHTML=store.get('fst-places',[]).map(p=>`<option value="${esc(p)}">`).join('')}
-function drawHist(){
-  const h=store.get('fst-hist',[]);
-  $('hl').innerHTML=h.length?h.map((s,i)=>`<li><div><b>${esc(s.loc||'Unnamed')}</b><small>${s.items.reduce((a,b)=>a+b.count,0)} drinks · ${esc(new Date(s.at).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}))}</small></div><div class="row"><button data-o="${i}">Open</button><button class="del" data-d="${i}" aria-label="Delete this count">✕</button></div></li>`).join(''):'<li style="color:var(--mute)">No saved counts yet.</li>';
-}
-$('hl').addEventListener('click',e=>{
-  const h=store.get('fst-hist',[]),o=e.target.closest('[data-o]'),d=e.target.closest('[data-d]');
-  if(o){const s=h[+o.dataset.o];photos=[];items=s.items.map(x=>({...x,id:x.id||Math.random().toString(36).slice(2),where:''}));notes=s.notes||'';$('where').value=s.loc||'';saved=true;viewingAt=s.at;tab('scan');render();scrollTo({top:0})}
-  if(d){if(d.dataset.sure){h.splice(+d.dataset.d,1);store.set('fst-hist',h);drawHist()}else{d.dataset.sure=1;d.textContent='Delete';d.style.width='auto';setTimeout(drawHist,3000)}}
-});
-drawPlaces();ui();
-
 }
 </script>
 </body>

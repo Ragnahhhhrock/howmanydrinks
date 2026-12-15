@@ -5,7 +5,9 @@ Snap a drinks fridge, get the stock count. A mobile-first stocktake tool: point 
 Live: https://howmanydrinks.com
 
 ## How it works
-- `public/` – the app (single page, live camera viewfinder, history saved on the device)
+- `public/index.html` – homepage with the animated guide
+- `public/count.html` – the app at /count (live camera viewfinder, history saved on the device)
+- `DESIGN.md` – design system (Direction B: Stock sheet)
 - `src/worker.js` – Cloudflare Worker: serves the app, redirects www to the apex, adds security headers, and handles `POST /api/count` by sending the photos to Claude with a shelf-by-shelf counting prompt
 - Rate limited to 10 counts per minute per visitor
 
