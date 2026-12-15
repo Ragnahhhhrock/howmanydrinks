@@ -43,7 +43,7 @@ There is no dark theme: the sheet stays white so it reads in bright cool rooms.
 
 ## Motion
 
-Short and mechanical: 150–250ms, ease-out. The homepage guide loops scan → snap → count → result. Under `prefers-reduced-motion` all animation stops and the guide shows the finished count.
+Short and mechanical: 150–250ms, ease-out. Homepage hero on load (about 1.4s in all): the sheet rules draw left to right, the label row fades in, headline words drop up into place one after another, the highlighter swipes across the highlighted phrase, then the paragraph, button and guide arrive. The homepage guide loops scan → snap → count → result. Under `prefers-reduced-motion` all animation stops and the guide shows the finished count.
 
 ## Voice
 

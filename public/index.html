@@ -69,6 +69,22 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a
 .sheetrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0;font:700 14px 'Archivo Narrow',sans-serif;margin-bottom:24px}
 .hero h1{font-size:clamp(48px,7.4vw,104px);line-height:.92;letter-spacing:-.02em}
 .hero h1 mark{display:inline-block;line-height:.86;padding:.06em .1em 0}
+/* load-in: rules draw, words drop up into place, highlighter swipes, then copy and buttons */
+.sheetrow{position:relative;border-color:transparent}
+.sheetrow::before,.sheetrow::after{content:"";position:absolute;left:0;right:0;background:var(--ink);transform-origin:left;animation:rule .35s cubic-bezier(.2,.7,.2,1) both}
+.sheetrow::before{top:-2px;height:2px}.sheetrow::after{bottom:-1px;height:1px;animation-delay:.08s}
+.sheetrow span{animation:fadeup .25s ease-out both;animation-delay:calc(.15s + var(--i,0)*.07s)}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1 .w>span{display:inline-block;animation:wordup .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--i)*.07s)}
+.hero h1 mark{background:linear-gradient(var(--hl),var(--hl)) left/100% 100% no-repeat;animation:swipe .32s cubic-bezier(.3,.7,.2,1) .78s both}
+.hero .copy>p{animation:fadeup .35s ease-out 1s both}
+.hero .cta{animation:fadeup .35s ease-out 1.12s both}
+.guide{animation:slidein .5s cubic-bezier(.2,.8,.2,1) .35s both}
+@keyframes rule{from{transform:scaleX(0)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+@keyframes wordup{from{transform:translateY(105%)}}
+@keyframes swipe{from{background-size:0% 100%}}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:24px 0 0}
 .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:28px}
 .cta small{font:500 15px 'Archivo Narrow',sans-serif}
@@ -78,8 +94,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a
 <section class="hero">
   <div class="wrap">
     <div class="copy">
-      <div class="sheetrow"><span>STOCKTAKE SHEET</span><span>LOCATION: ANY FRIDGE</span><span>COUNTED BY: YOUR PHONE</span></div>
-      <h1>Stocktake the fridge in <mark>one photo.</mark></h1>
+      <div class="sheetrow"><span>STOCKTAKE SHEET</span><span style="--i:1">LOCATION: ANY FRIDGE</span><span style="--i:2">COUNTED BY: YOUR PHONE</span></div>
+      <h1 aria-label="Stocktake the fridge in one photo."><span class="w"><span style="--i:0">Stocktake</span></span> <span class="w"><span style="--i:1">the</span></span> <span class="w"><span style="--i:2">fridge</span></span> <span class="w"><span style="--i:3">in</span></span> <mark><span class="w"><span style="--i:4">one</span></span> <span class="w"><span style="--i:5">photo.</span></span></mark></h1>
       <p>Point your phone at a drinks fridge. Every can, bottle and carton is counted and sorted in about 30 seconds, with what changed since your last count.</p>
       <div class="cta"><a class="btn" href="/count" data-ev="cta_click" data-loc="hero">Count a fridge</a><small>NO SIGN-UP · WORKS IN YOUR PHONE'S BROWSER</small></div>
     </div>
