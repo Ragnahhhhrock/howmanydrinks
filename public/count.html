@@ -136,7 +136,8 @@ header a.logo{display:flex;gap:8px;align-items:center;text-decoration:none;font:
 form.add{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;margin-top:18px}
 form.add input,form.add select{min-height:48px;border:2px solid var(--ink);background:#fff;padding:0 10px;font-size:16px;border-radius:0}
 form.add button{grid-column:2;grid-row:2}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:10px 16px;font:700 16px 'Archivo Narrow',sans-serif;text-transform:uppercase;z-index:11;max-width:90vw}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:10px 16px;font:700 16px 'Archivo Narrow',sans-serif;text-transform:uppercase;z-index:11;max-width:90vw;pointer-events:none}
+body.cam-open #toast{bottom:auto;top:calc(60px + env(safe-area-inset-top))}
 </style>
   <section id="res" hidden aria-labelledby="resH">
     <h2 id="resH"></h2>
@@ -261,7 +262,7 @@ async function openLive(){
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false})}
   catch(e){track('camera_unavailable',{reason:e?.name||'error'});return false}
   track('camera_open',{method:'live'});
-  $('vid').srcObject=stream;$('live').hidden=false;shots=0;snapFails=0;liveIssue=null;lastIssueToast='';liveLabel();setTimeout(checkLoop,600);
+  $('vid').srcObject=stream;$('vid').play?.().catch(()=>{});$('live').hidden=false;document.body.classList.add('cam-open');shots=0;snapFails=0;liveIssue=null;lastIssueToast='';liveLabel();setTimeout(checkLoop,600);
   try{history.pushState({live:1},'')}catch{}
   stream.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>liveFail('track_ended')));
   clearTimeout(watchdog);watchdog=setTimeout(()=>{if(stream&&!$('vid').videoWidth)liveFail('no_frames')},5000);
@@ -301,10 +302,10 @@ function checkLoop(){
 }
 function closeLive(){
   clearTimeout(watchdog);clearTimeout(checkT);const was=!$('live').hidden;
-  stream?.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('live').hidden=true;
+  stream?.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('live').hidden=true;document.body.classList.remove('cam-open');
   if(was&&history.state?.live)try{history.back()}catch{}
 }
-addEventListener('popstate',()=>{if(!$('live').hidden){stream?.getTracks().forEach(t=>t.stop());stream=null;clearTimeout(watchdog);$('live').hidden=true}});
+addEventListener('popstate',()=>{if(!$('live').hidden){stream?.getTracks().forEach(t=>t.stop());stream=null;clearTimeout(watchdog);$('live').hidden=true;document.body.classList.remove('cam-open')}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('live').hidden)closeLive()});
 $('cam').addEventListener('click',async e=>{
   if(e.target.id==='shoot')return;
@@ -312,15 +313,13 @@ $('cam').addEventListener('click',async e=>{
   if(liveBroken)return $('shoot').click();
   if(!(await openLive()))$('shoot').click();
 });
-let forceNext=false;
 function snap(after){
   const v=$('vid');
-  if(!v.videoWidth){if(++snapFails>=2)return liveFail('snap_failed');toast('Camera not ready, try again');return}
+  if(!v.videoWidth||v.readyState<2){track('camera_unavailable',{reason:'no_frames_on_tap'});liveBroken=true;closeLive();toast('In-app camera couldn\'t take a photo. Opening your camera app.');$('shoot').click();return}
   let iss=null;try{iss=frameIssue()}catch{}
-  if(iss&&!forceNext){forceNext=true;setTimeout(()=>forceNext=false,4000);track('frame_unsuitable',{reason:iss.short});toast(iss.long+' Tap again to take it anyway.');return}
-  forceNext=false;
+  if(iss){track('frame_unsuitable',{reason:iss.short});setTimeout(()=>toast('Photo taken, but: '+iss.long+' Retake if the count looks off.'),150)}
   const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
-  c.toBlob(b=>{if(!b)return liveFail('capture_failed');addFiles([new File([b],'shot.jpg',{type:'image/jpeg'})],'live');shots++;liveLabel();after?.()},'image/jpeg',.92);
+  c.toBlob(b=>{if(!b){liveBroken=true;closeLive();toast('Couldn\'t save that photo. Use your camera app or upload instead.');return}addFiles([new File([b],'shot.jpg',{type:'image/jpeg'})],'live');shots++;liveLabel();after?.()},'image/jpeg',.92);
   const f=$('flash');f.style.opacity=.7;setTimeout(()=>f.style.opacity=0,120);try{navigator.vibrate?.(20)}catch{}
   return true;
 }
