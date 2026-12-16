@@ -136,7 +136,7 @@ header a.logo{display:flex;gap:8px;align-items:center;text-decoration:none;font:
 form.add{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;margin-top:18px}
 form.add input,form.add select{min-height:48px;border:2px solid var(--ink);background:#fff;padding:0 10px;font-size:16px;border-radius:0}
 form.add button{grid-column:2;grid-row:2}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:10px 16px;font:700 16px 'Archivo Narrow',sans-serif;text-transform:uppercase;z-index:5;max-width:90vw}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:10px 16px;font:700 16px 'Archivo Narrow',sans-serif;text-transform:uppercase;z-index:11;max-width:90vw}
 </style>
   <section id="res" hidden aria-labelledby="resH">
     <h2 id="resH"></h2>
@@ -178,6 +178,7 @@ form.add button{grid-column:2;grid-row:2}
 #snap{width:80px;height:80px;min-height:0;min-width:0!important;border-radius:50%;border:6px solid #fff!important;background:var(--hl)!important;padding:0}
 #snap:active{transform:scale(.94)}
 #liveN{position:absolute;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--hl);color:var(--ink);padding:6px 12px;font:700 15px 'Archivo Narrow',sans-serif;text-transform:uppercase;white-space:nowrap}
+#liveClose{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:2;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:3px solid #fff;font:700 24px/1 sans-serif}
 #liveFrame{position:absolute;inset:calc(64px + env(safe-area-inset-top)) 18px 130px;border:4px solid var(--hl);pointer-events:none}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .15s}
 footer{padding:28px 0 calc(110px + env(safe-area-inset-bottom));text-align:center;font:500 14px 'Archivo Narrow',sans-serif}
@@ -192,6 +193,7 @@ footer .support{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 <div id="live" hidden role="dialog" aria-label="Camera">
   <video id="vid" playsinline muted autoplay></video>
   <div id="liveFrame"></div>
+  <button id="liveClose" aria-label="Close camera">✕</button>
   <span id="liveN">Line up the fridge and tap</span>
   <div id="flash"></div>
   <div class="ctl"><button id="liveX">Cancel</button><button id="snap" aria-label="Take photo"></button><button id="liveOk">Done</button></div>
@@ -251,32 +253,51 @@ $('shoot').addEventListener('change',onPick);
 $('upl').addEventListener('change',onPick);
 
 // ---- live camera (falls back to the phone camera app if the browser can't stream) ----
-let stream=null,shots=0;
+let stream=null,shots=0,liveBroken=false,watchdog=0,snapFails=0;
 async function openLive(){
-  if(!navigator.mediaDevices?.getUserMedia)return false;
+  if(liveBroken||!navigator.mediaDevices?.getUserMedia)return false;
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false})}
   catch(e){track('camera_unavailable',{reason:e?.name||'error'});return false}
   track('camera_open',{method:'live'});
-  $('vid').srcObject=stream;$('live').hidden=false;shots=0;liveLabel();return true;
+  $('vid').srcObject=stream;$('live').hidden=false;shots=0;snapFails=0;liveLabel();
+  try{history.pushState({live:1},'')}catch{}
+  stream.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>liveFail('track_ended')));
+  clearTimeout(watchdog);watchdog=setTimeout(()=>{if(stream&&!$('vid').videoWidth)liveFail('no_frames')},5000);
+  return true;
+}
+// camera opened but can't actually take a photo: get out and fall back to the phone camera app / upload
+function liveFail(reason){
+  if(!stream)return;
+  track('camera_unavailable',{reason});liveBroken=true;closeLive();
+  toast('Camera not working here. Tap Scan to use your camera app, or upload a photo.');
 }
 function liveLabel(){$('liveN').textContent=shots?`${shots} photo${shots>1?'s':''} · add more or tap Done`:'Line up the fridge and tap';$('liveOk').disabled=!shots&&!photos.length}
-function closeLive(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('live').hidden=true}
+function closeLive(){
+  clearTimeout(watchdog);const was=!$('live').hidden;
+  stream?.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('live').hidden=true;
+  if(was&&history.state?.live)try{history.back()}catch{}
+}
+addEventListener('popstate',()=>{if(!$('live').hidden){stream?.getTracks().forEach(t=>t.stop());stream=null;clearTimeout(watchdog);$('live').hidden=true}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('live').hidden)closeLive()});
 $('cam').addEventListener('click',async e=>{
   if(e.target.id==='shoot')return;
   e.preventDefault();
+  if(liveBroken)return $('shoot').click();
   if(!(await openLive()))$('shoot').click();
 });
 $('snap').onclick=()=>{
-  const v=$('vid');if(!v.videoWidth)return;
+  const v=$('vid');
+  if(!v.videoWidth){if(++snapFails>=2)return liveFail('snap_failed');toast('Camera not ready, try again');return}
   const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
-  c.toBlob(b=>{if(b){addFiles([new File([b],'shot.jpg',{type:'image/jpeg'})],'live');shots++;liveLabel()}},'image/jpeg',.92);
+  c.toBlob(b=>{if(!b)return liveFail('capture_failed');{addFiles([new File([b],'shot.jpg',{type:'image/jpeg'})],'live');shots++;liveLabel()}},'image/jpeg',.92);
   const f=$('flash');f.style.opacity=.7;setTimeout(()=>f.style.opacity=0,120);try{navigator.vibrate?.(20)}catch{}
 };
 $('liveX').onclick=closeLive;
+$('liveClose').onclick=closeLive;
 $('liveOk').onclick=closeLive;
 $('shots').addEventListener('change',e=>{if(e.target.type==='file')onPick(e)});
 $('shots').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const p=photos.splice(+b.dataset.i,1)[0];URL.revokeObjectURL(p.url);ui()});
-$('bAdd').onclick=async()=>{if(!(await openLive()))$('more')?.click()};
+$('bAdd').onclick=async()=>{if(liveBroken)return $('more')?.click();if(!(await openLive()))$('more')?.click()};
 
 // ---- dock / layout state ----
 function ui(){
