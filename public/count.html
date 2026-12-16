@@ -179,6 +179,8 @@ form.add button{grid-column:2;grid-row:2}
 #snap:active{transform:scale(.94)}
 #liveN{position:absolute;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--hl);color:var(--ink);padding:6px 12px;font:700 15px 'Archivo Narrow',sans-serif;text-transform:uppercase;white-space:nowrap}
 #liveClose{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:2;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:3px solid #fff;font:700 24px/1 sans-serif}
+#liveN.warn{background:#ff4d3d;color:#fff}
+#liveFrame.warn{border-color:#ff4d3d}
 #liveFrame{position:absolute;inset:calc(64px + env(safe-area-inset-top)) 18px 130px;border:4px solid var(--hl);pointer-events:none}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .15s}
 footer{padding:28px 0 calc(110px + env(safe-area-inset-bottom));text-align:center;font:500 14px 'Archivo Narrow',sans-serif}
@@ -259,7 +261,7 @@ async function openLive(){
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false})}
   catch(e){track('camera_unavailable',{reason:e?.name||'error'});return false}
   track('camera_open',{method:'live'});
-  $('vid').srcObject=stream;$('live').hidden=false;shots=0;snapFails=0;liveLabel();
+  $('vid').srcObject=stream;$('live').hidden=false;shots=0;snapFails=0;liveIssue=null;lastIssueToast='';liveLabel();setTimeout(checkLoop,600);
   try{history.pushState({live:1},'')}catch{}
   stream.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>liveFail('track_ended')));
   clearTimeout(watchdog);watchdog=setTimeout(()=>{if(stream&&!$('vid').videoWidth)liveFail('no_frames')},5000);
@@ -271,9 +273,34 @@ function liveFail(reason){
   track('camera_unavailable',{reason});liveBroken=true;closeLive();
   toast('Camera not working here. Tap Scan to use your camera app, or upload a photo.');
 }
-function liveLabel(){$('liveN').textContent=shots?`${shots} photo${shots>1?'s':''} · add more or tap Done`:'Line up the fridge and tap';$('liveOk').disabled=!shots&&!photos.length}
+function liveLabel(){const n=$('liveN');n.classList.toggle('warn',!!liveIssue);$('liveFrame').classList.toggle('warn',!!liveIssue);
+  n.textContent=liveIssue?liveIssue.short:shots?`${shots} photo${shots>1?'s':''} · add more or tap Done`:'Line up the fridge and tap';$('liveOk').disabled=false}
+// ---- frame check: is what's in the frame usable for a count? ----
+let liveIssue=null,checkT=0,lastIssueToast='';
+const qc=document.createElement('canvas');qc.width=160;qc.height=120;const qx=qc.getContext('2d',{willReadFrequently:true});
+function frameIssue(){
+  const v=$('vid');if(!v.videoWidth)return{short:'Camera starting…',long:'Camera is still starting. Give it a second.'};
+  qx.drawImage(v,0,0,160,120);const d=qx.getImageData(0,0,160,120).data,N=160*120,L=new Float32Array(N);
+  let sum=0,sq=0,hot=0;
+  for(let i=0;i<N;i++){const y=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];L[i]=y;sum+=y;sq+=y*y;if(y>245)hot++}
+  const mean=sum/N,sd=Math.sqrt(Math.max(0,sq/N-mean*mean));
+  let lap=0,ls=0,ln=0;for(let y=1;y<119;y++)for(let x=1;x<159;x++){const i=y*160+x,g=4*L[i]-L[i-1]-L[i+1]-L[i-160]-L[i+160];ls+=g;lap+=g*g;ln++}
+  const sharp=lap/ln-(ls/ln)**2;
+  if(mean<35)return{short:'Too dark',long:'Too dark to count. Open the doors, turn on the fridge light or add light.'};
+  if(mean>225||hot/N>.35)return{short:'Too bright / glare',long:'Too much glare. Step to one side so lights don\'t reflect off the glass.'};
+  if(sd<14)return{short:'Nothing to count?',long:'Frame looks blank. Point the camera at the open fridge shelves.'};
+  if(sharp<25)return{short:'Blurry · hold still',long:'Image is blurry. Hold the phone steady or step back a little.'};
+  return null;
+}
+function checkLoop(){
+  clearTimeout(checkT);if(!stream||$('live').hidden)return;
+  try{liveIssue=frameIssue()}catch{liveIssue=null}
+  if(liveIssue&&liveIssue.long!==lastIssueToast){lastIssueToast=liveIssue.long;toast(liveIssue.long)}
+  if(!liveIssue)lastIssueToast='';
+  liveLabel();checkT=setTimeout(checkLoop,700);
+}
 function closeLive(){
-  clearTimeout(watchdog);const was=!$('live').hidden;
+  clearTimeout(watchdog);clearTimeout(checkT);const was=!$('live').hidden;
   stream?.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('live').hidden=true;
   if(was&&history.state?.live)try{history.back()}catch{}
 }
@@ -285,16 +312,22 @@ $('cam').addEventListener('click',async e=>{
   if(liveBroken)return $('shoot').click();
   if(!(await openLive()))$('shoot').click();
 });
-$('snap').onclick=()=>{
+let forceNext=false;
+function snap(after){
   const v=$('vid');
   if(!v.videoWidth){if(++snapFails>=2)return liveFail('snap_failed');toast('Camera not ready, try again');return}
+  let iss=null;try{iss=frameIssue()}catch{}
+  if(iss&&!forceNext){forceNext=true;setTimeout(()=>forceNext=false,4000);track('frame_unsuitable',{reason:iss.short});toast(iss.long+' Tap again to take it anyway.');return}
+  forceNext=false;
   const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
-  c.toBlob(b=>{if(!b)return liveFail('capture_failed');{addFiles([new File([b],'shot.jpg',{type:'image/jpeg'})],'live');shots++;liveLabel()}},'image/jpeg',.92);
+  c.toBlob(b=>{if(!b)return liveFail('capture_failed');addFiles([new File([b],'shot.jpg',{type:'image/jpeg'})],'live');shots++;liveLabel();after?.()},'image/jpeg',.92);
   const f=$('flash');f.style.opacity=.7;setTimeout(()=>f.style.opacity=0,120);try{navigator.vibrate?.(20)}catch{}
-};
+  return true;
+}
+$('snap').onclick=()=>snap();
 $('liveX').onclick=closeLive;
 $('liveClose').onclick=closeLive;
-$('liveOk').onclick=closeLive;
+$('liveOk').onclick=()=>{if(shots||photos.length)return closeLive();snap(closeLive)};
 $('shots').addEventListener('change',e=>{if(e.target.type==='file')onPick(e)});
 $('shots').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const p=photos.splice(+b.dataset.i,1)[0];URL.revokeObjectURL(p.url);ui()});
 $('bAdd').onclick=async()=>{if(liveBroken)return $('more')?.click();if(!(await openLive()))$('more')?.click()};
