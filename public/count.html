@@ -171,14 +171,16 @@ body.cam-open #toast{bottom:auto;top:calc(60px + env(safe-area-inset-top))}
 </section>
 
 <style>
-#live{position:fixed;inset:0;background:#000;z-index:10;display:grid;grid-template-rows:minmax(0,1fr) auto}
-#live video{width:100%;height:100%;object-fit:cover}
-#live .ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px calc(20px + env(safe-area-inset-bottom));background:#111}
+#live{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;background:#000;z-index:10;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+#live[hidden]{display:none}
+body.cam-open{overflow:hidden}
+#live video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+#live .ctl{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px calc(20px + env(safe-area-inset-bottom));background:#111}
 #live .ctl button{min-width:84px;background:#111;color:#fff;border-color:#fff}
 #live .ctl #liveOk{background:var(--hl);color:var(--ink);border-color:var(--hl)}
 #snap{width:80px;height:80px;min-height:0;min-width:0!important;border-radius:50%;border:6px solid #fff!important;background:var(--hl)!important;padding:0}
 #snap:active{transform:scale(.94)}
-#liveN{position:absolute;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--hl);color:var(--ink);padding:6px 12px;font:700 15px 'Archivo Narrow',sans-serif;text-transform:uppercase;white-space:nowrap}
+#liveN{z-index:2;position:absolute;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--hl);color:var(--ink);padding:6px 12px;font:700 15px 'Archivo Narrow',sans-serif;text-transform:uppercase;white-space:nowrap}
 #liveClose{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:2;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:3px solid #fff;font:700 24px/1 sans-serif}
 #liveN.warn{background:#ff4d3d;color:#fff}
 #liveFrame.warn{border-color:#ff4d3d}
