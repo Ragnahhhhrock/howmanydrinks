@@ -20,7 +20,7 @@ namespace_id = "4101"
 simple = { limit = 10, period = 60 }
 
 [vars]
-MODEL = "claude-opus-5-5"
+MODEL = "claude-sonnet-5-5"  # was claude-opus-5-5; switch back here if counts get less accurate
 
 [observability]
 enabled = true

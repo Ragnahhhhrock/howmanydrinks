@@ -72,7 +72,7 @@ async function count(request, env) {
       'anthropic-version': '2023-06-01',
       'content-type': 'application/json',
     },
-    body: JSON.stringify({ model: env.MODEL || 'claude-opus-5-5', max_tokens: 8000, messages: [{ role: 'user', content }] }),
+    body: JSON.stringify({ model: env.MODEL || 'claude-sonnet-5-5', max_tokens: 8000, messages: [{ role: 'user', content }] }),
   });
   if (r.status === 429) return json({ error: 'busy' }, 503);
   if (!r.ok) { console.log('anthropic', r.status, await r.text()); return json({ error: 'upstream' }, 502); }
